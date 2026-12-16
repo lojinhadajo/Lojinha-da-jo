@@ -51,6 +51,14 @@ form.busca button{background:#fff;border:0;border-left:1px solid #eee;padding:0 
 .ct .bt2{display:inline-block;margin-top:9px;background:#6d28d9;color:#fff;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:4px;align-self:flex-start}
 
 .grid{max-width:1440px;margin:16px auto;padding:0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#gridHome{display:block;max-width:1440px;margin:16px auto;padding:0 18px;grid-template-columns:none}
+.home-categoria{margin:0 0 30px}
+.home-categoria-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding-bottom:9px;border-bottom:2px solid #f4d7e8}
+.home-categoria-cab h2{margin:0;color:#542044;font-size:20px;font-weight:800}
+.home-categoria-cab a{color:#c02678;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.grid-home-categoria{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid-home-categoria{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:560px){#gridHome{padding:0 10px}.home-categoria{margin-bottom:24px}.home-categoria-cab h2{font-size:17px}.grid-home-categoria{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 .card{background:#fff;border-radius:8px;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;padding:10px}
 .tag{position:absolute;top:8px;left:8px;background:#7c3aed;color:#fff;font-size:11px;font-weight:700;padding:4px 7px;border-radius:4px;z-index:2}
@@ -120,6 +128,16 @@ form.busca button{background:#fff;border:0;border-left:1px solid #eee;padding:0 
 .parc-l a{color:#6d28d9;display:block;font-size:12px;margin-top:2px}
 .frete-box{background:#e8f7ec;border-radius:6px;padding:9px 10px;font-size:12.5px;color:#0b7a3b;font-weight:600;line-height:1.4}
 .frete-box b{display:block;font-size:13.5px}
+.calculadora-cep{margin:12px 0;padding:12px;border:1px solid #f0c4d7;border-radius:8px;background:#fff8fb;color:#63334a;font-size:13px}
+.calculadora-cep label{display:block;font-weight:700;margin-bottom:8px}
+.cep-campo-linha{display:flex;gap:8px}
+.cep-campo-linha input{min-width:0;flex:1;width:100%;box-sizing:border-box;border:1px solid #dfcbd4;border-radius:7px;padding:11px;font-size:15px}
+.cep-campo-linha button{border:0;border-radius:7px;background:#d94b88;color:#fff;font-weight:700;padding:0 16px;font-size:14px;cursor:pointer}
+.cep-campo-linha button:disabled{opacity:.65;cursor:wait}
+.cep-prazo{margin-top:9px;font-size:13px;line-height:1.4;color:#a62d60;font-weight:600;min-height:18px}
+.cep-prazo{white-space:pre-line}
+.cep-endereco{display:block;margin-top:4px;font-size:12px;line-height:1.45;color:#63334a;font-weight:400}
+
 .estoque{font-size:12.5px;color:#d13b0a;font-weight:700}
 .cron{font-variant-numeric:tabular-nums;background:#fff4ef;border:1px solid #ffd9c7;border-radius:4px;padding:6px 8px;font-size:12.5px;color:#d13b0a;font-weight:700;text-align:center}
 label.qtd{font-size:12px;color:#666}
@@ -638,7 +656,7 @@ form.busca button{color:var(--jo-pink-dark);background:#fff0f6;border-left:1px s
 @media(prefers-reduced-motion:reduce){#lj-heart-burst-layer{display:none}}
 </style>
 
-</head>
+<style id="cep-home-modal-style">#modal-cep-home{position:fixed;inset:0;z-index:99999}.cep-home-fundo{position:absolute;inset:0;background:rgba(30,10,22,.58);display:flex;align-items:center;justify-content:center;padding:20px}.cep-home-card{position:relative;background:#fff;border:1px solid #f0c6d9;border-radius:18px;padding:25px;width:min(100%,390px);box-shadow:0 15px 45px #0003;color:#49313d}.cep-home-card h2{margin:0 30px 8px 0;color:#a51d5a}.cep-home-card p{margin:0 0 16px;color:#76636d}.cep-home-fechar{position:absolute;right:12px;top:8px;border:0;background:none;font-size:30px;color:#a51d5a}.cep-home-card form{display:flex;gap:8px}.cep-home-card input{min-width:0;flex:1;border:1px solid #dfb6c9;border-radius:9px;padding:12px;font-size:16px}.cep-home-card form button{border:0;border-radius:9px;padding:0 14px;background:#d51d79;color:#fff;font-weight:700}.cep-home-card #cep-home-resultado{white-space:pre-line;margin-top:14px;line-height:1.5;font-size:14px}</style></head>
 <body>
 
 <header class="hdr">
@@ -680,7 +698,7 @@ form.busca button{color:var(--jo-pink-dark);background:#fff0f6;border-left:1px s
   <div class="faixa-frete"><div>Frete grátis em milhões de produtos a partir de R$ 19</div></div>
 
   <div class="atalhos">
-    <a class="atalho" href="#/"><span class="ic">&#9889;</span>Ofertaço</a>
+    <a class="atalho" href="#/ofertas"><span class="ic">&#9889;</span>Ofertaço</a>
     <a class="atalho" href="#/cupons"><span class="ic">&#127915;</span>Cupons</a>
     <a class="atalho" href="#/pagamento"><span class="ic">&#128179;</span>Mercado Pago</a>
     <a class="atalho" href="#/categoria/mercado"><span class="ic">&#128722;</span>Mercado</a>
@@ -688,8 +706,8 @@ form.busca button{color:var(--jo-pink-dark);background:#fff0f6;border-left:1px s
   </div>
 
   <div class="cards-topo">
-    <div class="ct"><div><strong>Insira sua localização</strong><small>Veja prazos e custos de entrega</small></div><a class="bt2" href="#/">Informar CEP</a></div>
-    <div class="ct"><div><strong>MENOS DE R$100</strong><small>Produtos com preço baixo</small></div><a class="bt2" href="#/">Ver ofertas</a></div>
+    <div class="ct"><div><strong>Insira sua localização</strong><small>Veja prazos e custos de entrega</small></div><a class="bt2" href="#/cep">Informar CEP</a></div>
+    <div class="ct"><div><strong>MENOS DE R$100</strong><small>Produtos com preço baixo</small></div><a class="bt2" href="#/menos-de-100">Ver ofertas</a></div>
     <div class="ct"><div><strong>COM GARANTIA</strong><small>Compra protegida</small></div><a class="bt2" href="#/ajuda">Saiba mais</a></div>
   </div>
 
@@ -778,15 +796,13 @@ const IMG_KIT_OURO = "https://http2.mlstatic.com/D_NQ_NP_686337-MLB114388781258_
 
 const P = [
 {
-  id:"p1", link:"", off:"55% OFF", restam:3, vendo:23,
+  id:"p1", link:"", off:"23% OFF", restam:3, vendo:23,
   titulo:"Apple iPhone 17 Pro Max 256GB Laranja Cósmico Lacrado",
-  imgs:[IMG_IP], velho:"R$ 9.129,00", preco:"R$ 4.108,05", pix:"R$ 3.902,65", parc:"em 12x R$ 342,34",
+  imgs:[IMG_IP], velho:"R$ 9.129,00", preco:"R$ 7.029,33", pix:"R$ 6.677,86", parc:"em 12x R$ 585,78",
   nota:"4.9", aval:"1.284", vendas:"+1.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+5.000 vendas",
   cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
-  desc:`<p><b>Apple iPhone 17 Pro Max 256GB Laranja Cósmico — lacrado, original, com nota fiscal e garantia de 12 meses.</b></p>
-  <p>Estrutura em titânio, tela Super Retina XDR ProMotion de 6,9" e o novo chip A19 Pro. Câmera tripla de 48MP com zoom óptico de até 8x, gravação em ProRes e bateria de longa duração com carregamento rápido USB-C.</p>
-  <p>Produto novo, na caixa, com todos os acessórios originais. Envio imediato em embalagem reforçada com rastreio completo.</p>`,
+  desc:`<p><b>Apple iPhone 17 Pro Max 256GB na cor Laranja Cósmico.</b></p><p>Smartphone Apple com tela Super Retina XDR OLED de 6,9 polegadas, tecnologia ProMotion de até 120 Hz e chip A19 Pro. O sistema de câmeras traseiras inclui câmera principal Fusion de 48 MP, ultra-angular e teleobjetiva. Conta com conexão USB-C, Face ID e recursos do iOS.</p><p>Armazenamento interno de 256 GB. Confira a compatibilidade de rede e os itens incluídos na embalagem antes da compra.</p>`,
   specs:["Marca: Apple","Modelo: iPhone 17 Pro Max","Armazenamento: 256GB","Cor: Laranja Cósmico","Tela: 6,9\" ProMotion 120Hz","Chip: A19 Pro","Câmeras: 48MP + 48MP + 12MP","Sistema: iOS 26","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["R","Rodrigo M.","04 de dezembro de 2026","Chegou em 1 dia, lacrado, IMEI batendo com a nota. Aparelho top, bateria absurda. Vendedor respondeu na hora.","41"],
@@ -800,15 +816,13 @@ const P = [
   ]
 },
 {
-  id:"p2", link:"", off:"60% OFF", restam:5, vendo:17,
+  id:"p2", link:"", off:"30% OFF", restam:5, vendo:17,
   titulo:"Kit Starlink Mini X, Antena + Roteador, Internet via Satélite Wi-Fi 5",
-  imgs:[IMG_ST], velho:"R$ 1.799,00", preco:"R$ 719,60", pix:"R$ 683,62", parc:"em 10x R$ 71,96",
+  imgs:[IMG_ST], velho:"R$ 1.799,00", preco:"R$ 1.259,30", pix:"R$ 1.196,34", parc:"em 10x R$ 125,93",
   nota:"4.8", aval:"642", vendas:"+2.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+8.000 vendas",
   cat:["Informática","Redes e Internet","Antenas"],
-  desc:`<p><b>Kit Starlink Mini X — internet via satélite de alta velocidade, portátil, com antena e roteador Wi-Fi 5 integrados.</b></p>
-  <p>Leve internet para qualquer lugar: sítio, praia, estrada, obra ou viagem. O Mini X é compacto, cabe na mochila e funciona apenas com energia (bivolt) ou power bank. Instalação em minutos, sem técnico e sem obra.</p>
-  <p>Ideal para quem precisa de conexão estável onde a fibra não chega. Acompanha cabos, suporte e manual.</p>`,
+  desc:`<p><b>Kit Starlink Mini para conexão de internet via satélite.</b></p><p>A Starlink Mini reúne antena e roteador Wi-Fi 5 em um equipamento compacto, desenvolvido para uso portátil. É indicado para locais onde há cobertura Starlink e visão desobstruída do céu, como viagens, propriedades rurais e áreas sem rede fixa.</p><p>O funcionamento depende de um plano de serviço ativo, alimentação elétrica compatível e condições adequadas de instalação. Verifique no anúncio os cabos, suportes e acessórios realmente incluídos. Power bank e acessórios de alimentação podem exigir itens compatíveis vendidos separadamente.</p>`,
   specs:["Tipo: kit de internet via satélite","Modelo: Mini X","Wi-Fi: 5 dual band","Alcance: até 30 metros","Alimentação: bivolt 110/220V","Resistência: IP67","Cor: branca","Inclui: antena, roteador, cabos, suporte","Garantia: 12 meses"],
   revs:[
     ["J","João P.","05 de dezembro de 2026","Moro na roça e não tinha internet. Montei em 5 minutos e já navego. Sinal excelente mesmo com chuva.","37"],
@@ -822,15 +836,13 @@ const P = [
   ]
 },
 {
-  id:"p3", link:"", off:"55% OFF", restam:2, vendo:31,
+  id:"p3", link:"", off:"37% OFF", restam:2, vendo:31,
   titulo:"Bicicleta Elétrica JY MW 500W Sem CNH 3 Velocidades Couro Preto",
-  imgs:[IMG_BK], velho:"R$ 4.189,00", preco:"R$ 1.885,05", pix:"R$ 1.790,80", parc:"em 12x R$ 157,09",
+  imgs:[IMG_BK], velho:"R$ 4.189,00", preco:"R$ 2.639,07", pix:"R$ 2.507,12", parc:"em 12x R$ 219,92",
   nota:"4.7", aval:"318", vendas:"+700 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Gold", rep:4, pos:"96%", vendasTxt:"+1.200 vendas",
   cat:["Esportes e Fitness","Ciclismo","Bicicletas Elétricas"],
-  desc:`<p><b>Bicicleta Elétrica JY MW 500W — não precisa de CNH, 3 velocidades, banco em couro, até 40 km de autonomia.</b></p>
-  <p>Perfeita para o dia a dia: vai ao trabalho, mercado e faculdade sem gastar com gasolina, estacionamento ou transporte. Motor de 500W com aceleração suave, freio a disco nas duas rodas e suspensão dianteira.</p>
-  <p>Bateria removível de lítio com carregador bivolt incluso. Chega semi-montada, com ferramentas e manual.</p>`,
+  desc:`<p><b>Bicicleta elétrica JY MW com motor anunciado de 500 W, três velocidades e acabamento preto.</b></p><p>Uma opção de mobilidade elétrica para deslocamentos cotidianos. Antes da compra, confira com o vendedor a capacidade e autonomia real da bateria, velocidade máxima, tipo de acelerador, sistema de freios, peso suportado, dimensões e itens de montagem.</p><p>A necessidade de registro, habilitação ou equipamentos obrigatórios depende das características técnicas do veículo e da legislação vigente. Não considere a dispensa de CNH garantida sem confirmar a classificação e a documentação do modelo.</p>`,
   specs:["Modelo: JY MW","Motor: 500W","Bateria: lítio 48V removível","Autonomia: até 40 km","Velocidades: 3 níveis","Freio: disco dianteiro e traseiro","Pneus: 26\"","Cor: preto com couro","Não exige CNH","Garantia: 12 meses"],
   revs:[
     ["A","Anderson F.","06 de dezembro de 2026","Montei em 20 minutos, muito fácil. Já economizei de ônibus no primeiro dia. Motor forte e a bateria aguenta bem.","26"],
@@ -850,9 +862,7 @@ const P = [
   nota:"4.8", aval:"2.140", vendas:"+9.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+22.000 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
-  desc:`<p><b>Smartwatch 7/8 IN 1 com tela AMOLED Full Touch, 38/45mm — chamadas por Bluetooth, monitor cardíaco e mais de 100 modos esportivos.</b></p>
-  <p>Receba e faça ligações direto no pulso, leia mensagens do WhatsApp e controle a música do celular. Tela AMOLED de alto brilho, visível até no sol, com pulseira em silicone hipoalergênico e fecho de segurança.</p>
-  <p>Monitora batimentos, oxigenação, sono e passos. Resistente a respingos, com bateria de até 7 dias. Acompanha pulseira extra, cabo magnético e manual.</p>`,
+  desc:`<p><b>Smartwatch 7/8 em 1 com tela touch e conexão Bluetooth.</b></p><p>Relógio inteligente para acompanhar informações do celular no pulso e consultar recursos de atividade e bem-estar disponíveis no modelo. As funções podem variar conforme a versão, o aplicativo utilizado e a compatibilidade com o smartphone.</p><p>Confirme antes da compra o tamanho efetivo da caixa, tipo de tela, sensores, modos esportivos, autonomia, resistência à água, pulseiras e acessórios incluídos. Dados de saúde exibidos por relógios não substituem avaliação ou equipamentos médicos.</p>`,
   specs:["Tela: AMOLED Full Touch 1.9\"","Tamanhos: 38mm e 45mm","Funções: 8 em 1","Modos esportivos: +100","Resistência: IP67","Bateria: até 7 dias","Carregamento: magnético","Compatibilidade: Android e iOS","Inclui: relógio, pulseira extra, cabo, manual","Garantia: 12 meses"],
   revs:[
     ["B","Bruna C.","06 de dezembro de 2026","Melhor que imaginava pela faixa de preço. Tela linda, recebe ligação e as notificações funcionam. Chegou em 2 dias.","58"],
@@ -866,15 +876,13 @@ const P = [
   ]
 },
 {
-  id:"p5", link:"", off:"55% OFF", restam:3, vendo:29,
+  id:"p5", link:"", off:"23% OFF", restam:3, vendo:29,
   titulo:"Apple iPhone 18 Pro Max 512GB Prateado Lacrado com Nota Fiscal",
-  imgs:[IMG_IP18], velho:"R$ 12.705,24", preco:"R$ 5.717,36", pix:"R$ 5.431,49", parc:"em 12x R$ 476,45",
+  imgs:[IMG_IP18], velho:"R$ 12.705,24", preco:"R$ 9.783,03", pix:"R$ 9.293,88", parc:"em 12x R$ 815,25",
   nota:"4.9", aval:"876", vendas:"+1.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+7.400 vendas",
   cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
-  desc:`<p><b>iPhone 18 Pro Max 512GB Prateado — lacrado, original, com nota fiscal e garantia de 12 meses.</b></p>
-  <p>Chip A20 Pro, tela Super Retina XDR de 6,9" e sistema de câmera tripla Fusion de 48MP com gravação em 8K. Estrutura em titânio e bateria de longa duração com carregamento rápido.</p>
-  <p>Aparelho novo, na caixa, com todos os acessórios originais. Envio no mesmo dia com rastreio e embalagem reforçada.</p>`,
+  desc:`<p><b>Apple iPhone 18 Pro Max 512GB na cor prateada.</b></p><p>Smartphone Apple com tela Super Retina XDR OLED de 6,9 polegadas, tecnologia ProMotion de até 120 Hz e chip A20 Pro. O conjunto traseiro reúne câmeras Fusion de 48 MP, incluindo ultra-angular e teleobjetiva, com recursos avançados de fotografia e vídeo.</p><p>Conta com Face ID, USB-C e conectividade 5G. Armazenamento interno de 512 GB. Consulte a compatibilidade de rede e a configuração regional do aparelho.</p>`,
   specs:["Marca: Apple","Modelo: iPhone 18 Pro Max","Armazenamento: 512GB","Cor: Prateado","Tela: 6,9\" Super Retina XDR","Chip: A20 Pro","Câmeras: tripla 48MP","Condição: Novo, lacrado","Nota fiscal: Sim","Garantia: 12 meses"],
   revs:[
     ["W","Wagner S.","06 de dezembro de 2026","Segundo aparelho que compro na loja. Sempre lacrado, rápido e com nota. Não tem erro.","33"],
@@ -888,15 +896,13 @@ const P = [
   ]
 },
 {
-  id:"p6", link:"", off:"55% OFF", restam:4, vendo:22,
+  id:"p6", link:"", off:"30% OFF", restam:4, vendo:22,
   titulo:"Apple iPhone 18 Pro 1TB Prateado Original Lacrado",
-  imgs:[IMG_IP18PRO], velho:"R$ 14.849,10", preco:"R$ 6.682,10", pix:"R$ 6.347,99", parc:"em 12x R$ 556,84",
+  imgs:[IMG_IP18PRO], velho:"R$ 14.849,10", preco:"R$ 10.394,37", pix:"R$ 9.874,65", parc:"em 12x R$ 866,20",
   nota:"4.8", aval:"534", vendas:"+800 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+4.900 vendas",
   cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
-  desc:`<p><b>iPhone 18 Pro 1TB Prateado — a maior capacidade da linha, lacrado e com nota fiscal.</b></p>
-  <p>Tela de 6,3" Super Retina XDR, chip A20 Pro e câmera de 48MP com estabilização avançada. Acabamento em titânio e USB-C com transferência rápida.</p>
-  <p>Produto novo, na caixa, com garantia de 12 meses e envio imediato para todo o Brasil.</p>`,
+  desc:`<p><b>Apple iPhone 18 Pro 1TB na cor prateada.</b></p><p>Smartphone Apple com tela Super Retina XDR OLED de 6,3 polegadas, ProMotion de até 120 Hz e chip A20 Pro. O sistema de câmeras Fusion de 48 MP oferece recursos para fotos e vídeos, incluindo câmera principal, ultra-angular e teleobjetiva.</p><p>Possui Face ID, conexão USB-C e suporte a redes 5G. Esta versão oferece 1 TB de armazenamento interno. Verifique a configuração regional e a compatibilidade com sua operadora.</p>`,
   specs:["Marca: Apple","Modelo: iPhone 18 Pro","Armazenamento: 1TB","Cor: Prateado","Tela: 6,3\" Super Retina XDR","Chip: A20 Pro","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["V","Vanessa L.","05 de dezembro de 2026","1TB por esse preço é surreal. Chegou perfeito e com nota.","29"],
@@ -910,15 +916,13 @@ const P = [
   ]
 },
 {
-  id:"p7", link:"", off:"50% OFF", restam:5, vendo:26,
+  id:"p7", link:"", off:"37% OFF", restam:5, vendo:26,
   titulo:"Apple iPhone 16 128GB Branco Lacrado com Nota Fiscal",
-  imgs:[IMG_IP16], velho:"R$ 4.229,90", preco:"R$ 2.114,95", pix:"R$ 2.009,20", parc:"em 12x R$ 176,25",
+  imgs:[IMG_IP16], velho:"R$ 4.229,90", preco:"R$ 2.664,84", pix:"R$ 2.531,60", parc:"em 12x R$ 222,07",
   nota:"4.9", aval:"1.902", vendas:"+3.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+12.000 vendas",
   cat:["Celulares e Telefones","Celulares e Smartphones","Apple"],
-  desc:`<p><b>iPhone 16 128GB Branco — lacrado, original, com nota fiscal e garantia de 12 meses.</b></p>
-  <p>Tela Super Retina XDR de 6,1", chip A18 e câmera dupla de 48MP com fotos noturnas de alta qualidade. Botão de ação e USB-C.</p>
-  <p>Aparelho novo na caixa, com acessórios originais. O modelo mais vendido da linha, com envio imediato.</p>`,
+  desc:`<p><b>Apple iPhone 16 128GB na cor branca.</b></p><p>Smartphone Apple com tela Super Retina XDR OLED de 6,1 polegadas, chip A18 e sistema de câmera dupla, com câmera principal Fusion de 48 MP e ultra-angular. Inclui recursos como Face ID, botão de ação, USB-C e compatibilidade com Apple Intelligence, conforme idioma, região e versão do sistema.</p><p>Armazenamento interno de 128 GB. Confira os itens incluídos e a compatibilidade com sua operadora.</p>`,
   specs:["Marca: Apple","Modelo: iPhone 16","Armazenamento: 128GB","Cor: Branco","Tela: 6,1\" Super Retina XDR","Chip: A18","Câmera: dupla 48MP","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["I","Isabela F.","06 de dezembro de 2026","Chegou rapidinho, lacrado e original. Melhor compra do ano.","52"],
@@ -932,15 +936,13 @@ const P = [
   ]
 },
 {
-  id:"p8", link:"", off:"55% OFF", restam:6, vendo:34,
+  id:"p8", link:"", off:"23% OFF", restam:6, vendo:34,
   titulo:"Apple AirPods Pro 3 com Cancelamento de Ruído e Estojo MagSafe USB-C",
-  imgs:[IMG_AIRP], velho:"R$ 2.202,00", preco:"R$ 990,90", pix:"R$ 941,35", parc:"em 10x R$ 99,09",
+  imgs:[IMG_AIRP], velho:"R$ 2.202,00", preco:"R$ 1.695,54", pix:"R$ 1.610,76", parc:"em 10x R$ 169,55",
   nota:"4.8", aval:"3.410", vendas:"+6.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+18.000 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","Áudio","Fones de Ouvido"],
-  desc:`<p><b>AirPods Pro 3 original — cancelamento ativo de ruído, áudio espacial e estojo MagSafe com USB-C.</b></p>
-  <p>Som imersivo com chip H2, modo transparência e até 6 horas de bateria por carga. Estojo com recarga por MagSafe, USB-C e Qi.</p>
-  <p>Produto novo, lacrado, com nota fiscal e garantia de 12 meses. Envio imediato.</p>`,
+  desc:`<p><b>Apple AirPods Pro 3 com estojo de recarga MagSafe USB-C.</b></p><p>Fones sem fio com cancelamento ativo de ruído, modo Ambiente, áudio adaptativo e Áudio Espacial personalizado com rastreamento dinâmico da cabeça. Utilizam o chip H2 e oferecem controles por toque.</p><p>O modelo também inclui recursos de saúde auditiva e medição de frequência cardíaca durante treinos, conforme compatibilidade. A autonomia varia de acordo com o uso e os recursos ativados. Verifique a autenticidade e a compatibilidade do produto antes da compra.</p>`,
   specs:["Marca: Apple","Modelo: AirPods Pro 3","Conexão: Bluetooth","Estojo: MagSafe USB-C","Cancelamento de ruído: Sim","Resistência: IP54","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["M","Marina D.","06 de dezembro de 2026","Original, som absurdo de bom. O cancelamento de ruído é outro nível.","61"],
@@ -960,9 +962,7 @@ const P = [
   nota:"4.9", aval:"412", vendas:"+600 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+3.100 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
-  desc:`<p><b>Apple Watch Ultra 3, caixa de titânio 49mm, GPS + Cellular, com pulseira Loop Alpina azul-clara.</b></p>
-  <p>Tela sempre ativa de alto brilho, resistência a água até 100m, GPS de dupla frequência e bateria para vários dias em uso normal.</p>
-  <p>Produto novo, lacrado, com nota fiscal e garantia de 12 meses.</p>`,
+  desc:`<p><b>Apple Watch Ultra 3 com caixa de titânio de 49 mm e pulseira Loop Alpina.</b></p><p>Relógio inteligente robusto com tela Retina Sempre Ativa, GPS de dupla frequência e conectividade celular nos modelos compatíveis. Oferece recursos avançados para atividades ao ar livre, natação e mergulho recreativo, além de monitoramento de saúde e exercícios.</p><p>A caixa tem resistência à água de até 100 metros, conforme as condições e limites definidos pela Apple. A disponibilidade de recursos celulares depende da operadora e do plano. Confirme a cor e o tamanho da pulseira fornecida.</p>`,
   specs:["Marca: Apple","Modelo: Watch Ultra 3","Caixa: titânio 49mm","Conexão: GPS + Cellular","Pulseira: Loop Alpina M","Resistência: 100m","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["F","Fernando A.","05 de dezembro de 2026","Relógio top, tela enorme e bateria ótima. Chegou antes do prazo.","35"],
@@ -976,15 +976,13 @@ const P = [
   ]
 },
 {
-  id:"p10", link:"", off:"55% OFF", restam:3, vendo:44,
+  id:"p10", link:"", off:"30% OFF", restam:3, vendo:44,
   titulo:"Console PlayStation 5 Slim Digital 825GB com Controle DualSense",
-  imgs:[IMG_PS5], velho:"R$ 4.599,00", preco:"R$ 2.069,55", pix:"R$ 1.966,07", parc:"em 12x R$ 172,46",
+  imgs:[IMG_PS5], velho:"R$ 4.599,00", preco:"R$ 3.219,30", pix:"R$ 3.058,34", parc:"em 12x R$ 268,28",
   nota:"4.9", aval:"2.870", vendas:"+4.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+15.000 vendas",
   cat:["Games","PlayStation 5","Consoles"],
-  desc:`<p><b>PlayStation 5 Slim Digital 825GB — console novo, com controle DualSense e Astro's Playroom pré-instalado.</b></p>
-  <p>SSD ultraveloz, gráficos em 4K com Ray Tracing e até 120 fps nos jogos compatíveis. Design Slim compacto, com retrocompatibilidade para mais de 8.500 jogos de PS4.</p>
-  <p>Produto novo, na caixa, com garantia de 12 meses e envio em embalagem reforçada.</p>`,
+  desc:`<p><b>PlayStation 5 Slim Edição Digital com controle sem fio DualSense.</b></p><p>Console da Sony sem unidade de disco, com SSD de 825 GB nesta versão. Permite baixar jogos e aplicativos pela PlayStation Store e jogar títulos digitais compatíveis de PS5 e PS4. O controle DualSense oferece resposta tátil e gatilhos adaptáveis em jogos compatíveis.</p><p>O console oferece saída de vídeo de até 4K e recursos gráficos que variam conforme o jogo. Astro’s Playroom pode estar pré-instalado conforme o pacote e a região; confirme o conteúdo da caixa do anúncio.</p>`,
   specs:["Marca: Sony","Modelo: PS5 Slim Digital","Armazenamento: 825GB SSD","Edição: Digital","Controle: DualSense incluso","Resolução: até 4K 120Hz","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["L","Leonardo S.","06 de dezembro de 2026","Chegou rápido e lacrado. Console silencioso, carregamento instantâneo.","57"],
@@ -998,15 +996,13 @@ const P = [
   ]
 },
 {
-  id:"p11", link:"", off:"55% OFF", restam:4, vendo:38,
+  id:"p11", link:"", off:"37% OFF", restam:4, vendo:38,
   titulo:"Console Nintendo Switch 2 256GB Preto, Azul e Vermelho",
-  imgs:[IMG_SW2], velho:"R$ 4.199,00", preco:"R$ 1.889,55", pix:"R$ 1.795,07", parc:"em 12x R$ 157,46",
+  imgs:[IMG_SW2], velho:"R$ 4.199,00", preco:"R$ 2.645,37", pix:"R$ 2.513,10", parc:"em 12x R$ 220,45",
   nota:"4.8", aval:"1.140", vendas:"+2.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+6.200 vendas",
   cat:["Games","Nintendo","Consoles"],
-  desc:`<p><b>Nintendo Switch 2 256GB — console híbrido, joga na TV e no modo portátil, com Joy-Con 2.</b></p>
-  <p>Tela LCD de 7,9" com resolução até 4K na TV, 256GB de armazenamento interno e novos Joy-Con magnéticos. Compatível com o catálogo Switch.</p>
-  <p>Produto novo, lacrado, com nota fiscal e garantia de 12 meses.</p>`,
+  desc:`<p><b>Nintendo Switch 2 com 256 GB de armazenamento interno e controles Joy-Con 2.</b></p><p>Console híbrido que pode ser usado no modo portátil, semiportátil ou conectado à TV pela base inclusa. Sua tela LCD sensível ao toque tem 7,9 polegadas e resolução Full HD. No modo TV, pode oferecer saída de até 4K em jogos e TVs compatíveis.</p><p>Possui 256 GB de armazenamento interno, parte reservada ao sistema, e é compatível com jogos físicos e digitais do Nintendo Switch 2, além de títulos selecionados do Nintendo Switch original. A compatibilidade pode variar por jogo.</p>`,
   specs:["Marca: Nintendo","Modelo: Switch 2","Armazenamento: 256GB","Tela: LCD 7,9\"","Controles: Joy-Con 2","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["P","Paulo H.","05 de dezembro de 2026","Console incrível, chegou lacrado e bem embalado.","31"],
@@ -1020,15 +1016,13 @@ const P = [
   ]
 },
 {
-  id:"p12", link:"", off:"50% OFF", restam:2, vendo:33,
+  id:"p12", link:"", off:"23% OFF", restam:2, vendo:33,
   titulo:"Smart TV 55 Polegadas Samsung Crystal UHD 4K, 3 HDMI, Wi-Fi, Alexa",
-  imgs:[IMG_TV], velho:"R$ 2.820,55", preco:"R$ 1.410,28", pix:"R$ 1.339,77", parc:"em 12x R$ 117,52",
+  imgs:[IMG_TV], velho:"R$ 2.820,55", preco:"R$ 2.171,82", pix:"R$ 2.063,23", parc:"em 12x R$ 180,98",
   nota:"4.7", aval:"688", vendas:"+900 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Gold", rep:4, pos:"97%", vendasTxt:"+2.800 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","TV","Smart TV"],
-  desc:`<p><b>Smart TV Samsung 55" Crystal UHD 4K com Tizen, Gaming Hub, Alexa integrada e 3 entradas HDMI.</b></p>
-  <p>Imagem 4K com Dynamic Crystal Color, som em movimento virtual e design AirSlim de apenas 2,5cm. Acesso a Netflix, YouTube, Prime Video e mais de 65 canais gratuitos.</p>
-  <p>Produto novo, na caixa, com garantia de 12 meses. Envio com embalagem reforçada.</p>`,
+  desc:`<p><b>Smart TV Samsung Crystal UHD 4K de 55 polegadas.</b></p><p>Televisor com resolução 4K UHD (3840 × 2160), sistema Smart TV Tizen, Wi-Fi e três entradas HDMI, conforme a ficha do modelo correspondente. Oferece acesso a aplicativos e serviços de streaming compatíveis.</p><p>Recursos como Alexa integrada, Gaming Hub e tecnologias de imagem podem variar conforme o código exato do televisor. Confira o código do modelo, a voltagem e os aplicativos disponíveis na região antes da compra.</p>`,
   specs:["Marca: Samsung","Modelo: UN55CU8000","Tamanho: 55\"","Resolução: 4K UHD","Sistema: Tizen","HDMI: 3","Wi-Fi: Sim","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["S","Sérgio L.","06 de dezembro de 2026","Imagem excelente, chegou rápido e sem avaria. Custo-benefício absurdo.","36"],
@@ -1042,15 +1036,13 @@ const P = [
   ]
 },
 {
-  id:"p13", link:"", off:"50% OFF", restam:6, vendo:47,
+  id:"p13", link:"", off:"30% OFF", restam:6, vendo:47,
   titulo:"Fritadeira Elétrica Air Fryer Mondial 5L 1900W Antiaderente",
-  imgs:[IMG_AF], velho:"R$ 345,34", preco:"R$ 172,67", pix:"R$ 164,04", parc:"em 10x R$ 17,27",
+  imgs:[IMG_AF], velho:"R$ 345,34", preco:"R$ 241,74", pix:"R$ 229,65", parc:"em 10x R$ 24,17",
   nota:"4.8", aval:"4.230", vendas:"+12.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+31.000 vendas",
   cat:["Casa e Construção","Eletrodomésticos","Fritadeiras"],
-  desc:`<p><b>Air Fryer Mondial 5 litros, 1900W — frita, assa e gratina sem óleo, com cesto antiaderente.</b></p>
-  <p>Circulação de ar quente, timer de 60 minutos, controle de temperatura até 200°C e desligamento automático com aviso sonoro. Cuba e cesto removíveis para facilitar a limpeza.</p>
-  <p>Produto novo, na caixa, com livro de receitas e garantia de 12 meses.</p>`,
+  desc:`<p><b>Fritadeira elétrica sem óleo Mondial de 5 litros e 1.900 W.</b></p><p>Prepara alimentos por circulação de ar quente, com controle de temperatura de até 200 °C e timer de até 60 minutos. O cesto e a cuba removíveis facilitam a limpeza e possuem revestimento antiaderente.</p><p>O modelo AFN-50-BI também conta com aviso sonoro e desligamento automático ao fim do tempo programado. Acompanha livro de receitas e manual. Confira a voltagem (127 V ou 220 V) antes de comprar.</p>`,
   specs:["Marca: Mondial","Modelo: AFN-50-BI","Capacidade: 5L","Potência: 1900W","Voltagem: 220V","Revestimento: antiaderente","Condição: Novo, lacrado","Garantia: 12 meses"],
   revs:[
     ["C","Cristiane A.","06 de dezembro de 2026","Uso todo dia, não gruda nada e é fácil de limpar. Chegou rápido.","68"],
@@ -1070,9 +1062,7 @@ const P = [
   nota:"4.7", aval:"1.560", vendas:"+5.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+9.800 vendas",
   cat:["Relógios","Relógios Masculinos","Smartwatch"],
-  desc:`<p><b>Relógio tático G01c com tela AMOLED, GPS, modo esporte e resistência à água.</b></p>
-  <p>Design militar reforçado, pulseira em silicone, notificações de chamadas e mensagens e mais de 20 modos esportivos. Bateria de longa duração com carregamento magnético.</p>
-  <p>Produto novo, na caixa, com garantia de 12 meses.</p>`,
+  desc:`<p><b>Relógio inteligente G01C com visual esportivo/tático e tela AMOLED, conforme anunciado.</b></p><p>Uma opção de smartwatch para consultar informações e recursos conectados ao celular. As funções disponíveis dependem da versão do produto e do aplicativo compatível.</p><p>Não presumimos certificação militar, GPS integrado ou resistência à água sem confirmação documental do fabricante. Verifique no anúncio as especificações exatas, compatibilidade, sensores, proteção contra água e acessórios incluídos.</p>`,
   specs:["Modelo: G01c","Tela: AMOLED","Resistência: à prova d'água","Modos esportivos: +20","Carregamento: magnético","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["R","Ricardo N.","05 de dezembro de 2026","Relógio bonito e resistente, uso na obra e aguenta.","44"],
@@ -1092,9 +1082,7 @@ const P = [
   nota:"4.8", aval:"1.870", vendas:"+7.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+14.000 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
-  desc:`<p><b>W11 Pro 42mm com tela AMOLED, leitura de WhatsApp, GPS e NFC.</b></p>
-  <p>Visual premium com caixa metálica e pulseira em silicone, além de mostradores personalizáveis. Recebe mensagens e chamadas e monitora batimentos e sono.</p>
-  <p>Produto novo, na caixa, com pulseira extra e garantia de 12 meses.</p>`,
+  desc:`<p><b>Smartwatch W11 Pro Series 11 de 42 mm com tela anunciada como AMOLED.</b></p><p>Relógio inteligente para uso diário, com conexão ao smartphone e recursos que podem incluir notificações, chamadas Bluetooth e acompanhamento de atividades, conforme a versão comercializada.</p><p>GPS, NFC, leitura de mensagens e monitoramento não são recursos universais entre versões com nomes semelhantes. Confirme a ficha técnica do modelo exato e a compatibilidade com Android ou iOS antes da compra.</p>`,
   specs:["Modelo: W11 Pro","Tela: AMOLED 42mm","Funções: WhatsApp, GPS, NFC","Caixa: metálica","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["G","Gabriel S.","06 de dezembro de 2026","Parece relógio de marca, muito bonito. Chegou rápido.","49"],
@@ -1114,9 +1102,7 @@ const P = [
   nota:"4.6", aval:"2.240", vendas:"+8.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Gold", rep:4, pos:"97%", vendasTxt:"+11.000 vendas",
   cat:["Relógios","Relógios Masculinos","Smartwatch"],
-  desc:`<p><b>Smartwatch M Rex 4 — recebe chamadas, GPS e resistência à água, com visual esportivo.</b></p>
-  <p>Tela ampla, alto-falante integrado para chamadas e dezenas de modos esportivos. Monitora batimentos, passos e sono.</p>
-  <p>Produto novo, com cabo de carregamento e garantia de 12 meses.</p>`,
+  desc:`<p><b>Smartwatch M Rex 4 Série 10 com recurso de chamadas Bluetooth.</b></p><p>Relógio inteligente de estilo esportivo para conexão com o celular e consulta de funções disponíveis no modelo, que podem incluir notificações e acompanhamento de atividades.</p><p>GPS integrado e resistência à água não devem ser presumidos apenas pelo nome comercial. Consulte a classificação de proteção, os sensores, a compatibilidade do aplicativo e os recursos efetivamente oferecidos nesta versão.</p>`,
   specs:["Modelo: M Rex 4","Funções: chamadas, GPS","Resistência: à prova d'água","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["D","Douglas P.","05 de dezembro de 2026","Atende o que promete, chama e recebe ligação.","28"],
@@ -1143,9 +1129,7 @@ const P = [
   nota:"4.7", aval:"940", vendas:"+3.000 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+5.600 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
-  desc:`<p><b>Combo completo: Smartwatch Multi L2 + pulseira de metal + pulseira de nylon + película 3D + capinha protetora — tudo em um único kit.</b></p>
-  <p>O L2 tem tela touch, Bluetooth e monitoramento de batimentos, oxigenação e sono, além de notificações de chamadas e mensagens no pulso. O kit acompanha duas pulseiras extras, uma de metal e uma de nylon, para você trocar o estilo em segundos, mais película 3D full cover e capinha protetora para cuidar da tela e da carcaça no dia a dia.</p>
-  <p>Disponível nas cores rose, preto, prata e ouro. Produto novo, na caixa, com garantia de 12 meses.</p>`,
+  desc:`<p><b>Kit Smartwatch Multi L2 com pulseira de metal, pulseira de nylon, película e capinha.</b></p><p>O Multi L2 possui tela LCD de 1,83 polegada, conexão Bluetooth, chamadas pelo relógio quando pareado ao celular, controle de música, assistente de voz e diferentes modalidades esportivas. A fabricante informa proteção IP67 e compatibilidade com Android 6.0 ou superior e iOS 13 ou superior.</p><p>Além do relógio, este anúncio oferece os acessórios descritos no título: pulseira de metal, pulseira de nylon, película e capinha. Confirme nas fotos e na seleção de cor os acessórios e acabamentos incluídos. Os dados de saúde são informativos e não têm finalidade de diagnóstico.</p>`,
   specs:["Marca: Multi","Modelo: L2","Kit: relógio + 2 pulseiras + película + capinha","Pulseiras extras: metal e nylon","Película: 3D full cover","Capinha: protetora em TPU","Cores: rose, preto, prata e ouro","Tela: touch","Conexão: Bluetooth","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["J","Juliana R.","04 de dezembro de 2026","Vem o kit completo mesmo, com as duas pulseiras, película e capinha. A de metal é linda. Chegou antes do prazo.","31"],
@@ -1159,15 +1143,13 @@ const P = [
   ]
 },
 {
-  id:"p18", link:"", off:"50% OFF", restam:4, vendo:25,
+  id:"p18", link:"", off:"37% OFF", restam:4, vendo:25,
   titulo:"Kit Processador AMD Ryzen 3 3200G + Placa-Mãe MSI A520M-A PRO",
-  imgs:[IMG_RYZ], velho:"R$ 899,00", preco:"R$ 449,50", pix:"R$ 427,02", parc:"em 10x R$ 44,95",
+  imgs:[IMG_RYZ], velho:"R$ 899,00", preco:"R$ 566,37", pix:"R$ 538,05", parc:"em 10x R$ 56,64",
   nota:"4.8", aval:"1.310", vendas:"+2.500 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+4.300 vendas",
   cat:["Informática","Componentes","Kits de Upgrade"],
-  desc:`<p><b>Kit upgrade com processador AMD Ryzen 3 3200G e placa-mãe MSI A520M-A PRO.</b></p>
-  <p>Ryzen 3 3200G com 4 núcleos, gráfico integrado Radeon Vega 8 e cooler incluso. Placa-mãe MSI com suporte a Ryzen, slot M.2 e memória DDR4.</p>
-  <p>Produtos novos, com garantia de 12 meses. Ideal para montar um PC de entrada para estudo e trabalho.</p>`,
+  desc:`<p><b>Kit com processador AMD Ryzen 3 3200G e placa-mãe MSI A520M-A PRO.</b></p><p>O Ryzen 3 3200G possui 4 núcleos e 4 threads, frequência base de 3,6 GHz, boost de até 4,0 GHz e gráficos integrados Radeon Vega 8. Utiliza soquete AM4 e memória DDR4; o processador tem TDP padrão de 65 W.</p><p>A placa-mãe MSI A520M-A PRO utiliza chipset AMD A520, oferece dois slots DDR4 e suporte a processadores Ryzen compatíveis. A inicialização com este processador pode depender da versão da BIOS. Confira se o kit inclui cooler, memória RAM e demais componentes — eles não devem ser presumidos.</p>`,
   specs:["Processador: AMD Ryzen 3 3200G","Núcleos: 4","Gráfico: Radeon Vega 8","Placa-mãe: MSI A520M-A PRO","Memória: DDR4","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["E","Erick M.","06 de dezembro de 2026","Montei meu primeiro PC com esse kit, rodou tudo que preciso.","23"],
@@ -1181,15 +1163,13 @@ const P = [
   ]
 },
 {
-  id:"p19", link:"", off:"50% OFF", restam:3, vendo:16,
+  id:"p19", link:"", off:"23% OFF", restam:3, vendo:16,
   titulo:"Water Cooler MACH1 CHILL ARGB 360mm AMD e Intel Preto",
-  imgs:[IMG_WC], velho:"R$ 599,99", preco:"R$ 299,99", pix:"R$ 284,99", parc:"em 10x R$ 30,00",
+  imgs:[IMG_WC], velho:"R$ 599,99", preco:"R$ 461,99", pix:"R$ 438,89", parc:"em 10x R$ 46,20",
   nota:"4.9", aval:"420", vendas:"+800 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"99%", vendasTxt:"+2.100 vendas",
   cat:["Informática","Componentes","Coolers"],
-  desc:`<p><b>Water Cooler MACH1 CHILL 360mm com iluminação ARGB e compatibilidade AMD e Intel.</b></p>
-  <p>Radiador de 360mm com três fans ARGB, bomba silenciosa e tubos reforçados. Refrigeração eficiente para processadores de alto desempenho.</p>
-  <p>Produto novo, na caixa, com kit de instalação e garantia de 12 meses.</p>`,
+  desc:`<p><b>Water cooler MACH1 CHILL ARGB com radiador de 360 mm.</b></p><p>Sistema de refrigeração líquida para processadores, anunciado com iluminação ARGB e compatibilidade com plataformas AMD e Intel. O radiador de 360 mm requer espaço adequado no gabinete e suporte para três ventoinhas.</p><p>Compatibilidade de soquete, dimensões, conectores de iluminação e conteúdo do kit variam conforme a revisão do produto. Confira a lista de soquetes suportados e as medidas antes da instalação.</p>`,
   specs:["Modelo: CHILL 360mm","Iluminação: ARGB","Compatibilidade: AMD e Intel","Fans: 3x 120mm","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["M","Matheus R.","05 de dezembro de 2026","Refrigera muito bem, temperatura caiu 15 graus.","19"],
@@ -1203,16 +1183,14 @@ const P = [
   ]
 },
 {
-  id:"p20", link:"", off:"50% OFF", restam:8, vendo:14,
+  id:"p20", link:"", off:"30% OFF", restam:8, vendo:14,
   titulo:"Pulseira para Smartwatch em Aço Inox Ajustável + Pulseira de Nylon, Kit 2 Peças",
   imgs:[IMG_KIT_PULSEIRA_METAL, IMG_KIT_PULSEIRA_NYLON],
-  velho:"R$ 19,90", preco:"R$ 10,00", pix:"R$ 9,50", parc:"em 10x R$ 1,00",
+  velho:"R$ 19,90", preco:"R$ 13,93", pix:"R$ 13,23", parc:"em 10x R$ 1,39",
   nota:"4.8", aval:"186", vendas:"+400 vendidos",
   vendedor:"Lojinha da Jô", lider:"MercadoLíder Platinum", rep:5, pos:"98%", vendasTxt:"+5.600 vendas",
   cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Pulseiras para Smartwatch"],
-  desc:`<p><b>Kit com 2 pulseiras para smartwatch: uma em aço inox ajustável e uma em nylon, compatíveis com modelos de 38mm a 45mm.</b></p>
-  <p>A pulseira de aço tem elos removíveis e fecho de segurança, com acabamento escovado que não descasca. A de nylon é leve, respirável e seca rápido, ideal para treino e uso diário.</p>
-  <p>Instalação sem ferramenta: encaixe rápido nos pinos do relógio. Produto novo, com garantia de 12 meses.</p>`,
+  desc:`<p><b>Kit com duas pulseiras para smartwatch: uma em aço inox e outra em nylon.</b></p><p>A pulseira metálica tem visual clássico e a pulseira de nylon oferece uma opção leve para o uso cotidiano. O kit é anunciado como compatível com relógios de 38 mm a 45 mm, mas a medida da caixa não garante encaixe universal.</p><p>Antes da compra, confira a largura e o padrão do encaixe do seu relógio, além das dimensões dos pinos e do fecho. O ajuste pode variar conforme a marca e o modelo do smartwatch.</p>`,
   specs:["Tipo: kit de pulseiras para smartwatch","Material: aço inox e nylon","Peças: 2 pulseiras","Compatibilidade: 38mm a 45mm","Fecho: segurança com elos removíveis","Instalação: encaixe rápido","Condição: Novo","Garantia: 12 meses"],
   revs:[
     ["T","Tainá M.","06 de dezembro de 2026","A de metal é pesadinha e bonita, deu outra cara no relógio. A de nylon uso no treino. Chegou rápido.","24"],
@@ -1237,11 +1215,7 @@ const P = [
   nota:"—", aval:"Avaliações demonstrativas", vendas:"",
   vendedor:"Lojinha da Jô", lider:"Loja independente", rep:0, pos:"—", vendasTxt:"",
   cat:["Eletrônicos, Áudio e Vídeo","Acessórios para Celulares","Smartwatches"],
-  desc:`<p><b>Smartwatch X33 Mini de 42mm com tela IPS de 1,52 polegada, acompanhado de cinco pulseiras e fone Bluetooth.</b></p>
-  <p>O X33 Mini permite fazer e receber chamadas pelo Bluetooth, receber notificações do celular e acompanhar atividades do dia a dia. Conta também com monitoramento de sono, modos esportivos, controle remoto da câmera e da música, calculadora, cronômetro, assistente de voz e mostrador personalizável com foto.</p>
-  <p>A tela IPS tem resolução de 320 × 390 pixels. O relógio utiliza bateria de 220 mAh e carregamento por indução. É compatível com celulares Android e iOS.</p>
-  <p><b>O kit acompanha:</b> relógio X33 Mini, cinco pulseiras, um fone Bluetooth, cabo/carregador sem fio do relógio, cabo de carregamento do fone e manual. Confira as fotos do anúncio para identificar os itens e as cores incluídas.</p>
-  <p><b>Observação:</b> as funções de chamadas e notificações dependem da conexão Bluetooth com o celular. Os recursos de monitoramento são informativos e não substituem equipamentos médicos.</p>`,
+  desc:`<p><b>Kit Smartwatch X33 Mini de 42 mm com cinco pulseiras e fone Bluetooth.</b></p><p>O relógio é anunciado com tela IPS de 1,52 polegada e recursos que podem incluir chamadas Bluetooth, notificações, modos esportivos, monitoramento de sono, controle de música e câmera do celular. A disponibilidade de funções depende do aplicativo e da compatibilidade com o smartphone.</p><p>O kit anunciado reúne o relógio, cinco pulseiras, um fone Bluetooth e os cabos/carregadores correspondentes. Confira nas imagens e na seleção de variante as cores e os itens incluídos. Os recursos de monitoramento são informativos e não substituem equipamentos médicos.</p>`,
   specs:["Modelo: X33 Mini","Tamanho da caixa: 42 mm","Tela: IPS touchscreen de 1,52 polegada","Resolução: 320 × 390 pixels","Processador informado em anúncios do modelo: 7012F6","Bateria: 220 mAh","Carregamento: por indução","Conectividade: Bluetooth","Compatibilidade: Android e iOS","Funções: chamadas, notificações, sono, modos esportivos, controle de câmera e música, calculadora e cronômetro","Conteúdo: 1 relógio, 5 pulseiras, 1 fone Bluetooth, carregador do relógio, cabo do fone e manual"],
   revs:[
     ["A","Ana C.","Comentário demonstrativo","O tamanho de 42 mm ficou confortável no pulso. Gostei de poder trocar as pulseiras e personalizar a tela com uma foto.","—"],
@@ -1254,24 +1228,27 @@ const P = [
     ["O que vem na embalagem?","O kit inclui o smartwatch, cinco pulseiras, um fone Bluetooth, carregadores/cabos e manual, conforme a configuração apresentada no anúncio."]
   ]
 },
-{id:"p22",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Escova Secadora 5 em 1",imgs:["https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 79,90",pix:"R$ 79,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e cabelo"],desc:`<p><b>Escova Secadora 5 em 1</b></p><p>Escova secadora multifuncional para secar e modelar. Confira voltagem e acessórios do kit.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Beleza e cabelo","Cores/Opções: Rosa, Preto","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"}, {nome:"Preto",img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p23",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Modelador de Cachos Automático",imgs:["https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 99,90",pix:"R$ 99,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e cabelo"],desc:`<p><b>Modelador de Cachos Automático</b></p><p>Modelador elétrico para criar ondas e cachos. Verifique temperatura, voltagem e instruções do fabricante.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Beleza e cabelo","Cores/Opções: Rosa, Preto","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=80"}, {nome:"Preto",img:"https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p24",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Kit Skincare Facial 5 Peças",imgs:["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 69,90",pix:"R$ 69,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Cuidados com a pele"],desc:`<p><b>Kit Skincare Facial 5 Peças</b></p><p>Kit de cuidados faciais. Consulte a composição, modo de uso e indicação para seu tipo de pele.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Cuidados com a pele","Cores/Opções: Kit completo","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Kit completo",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p25",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Massageador Facial Elétrico",imgs:["https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 49,90",pix:"R$ 49,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Cuidados pessoais"],desc:`<p><b>Massageador Facial Elétrico</b></p><p>Massageador facial para rotina de autocuidado. Use conforme as instruções do fabricante.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Cuidados pessoais","Cores/Opções: Rosa, Branco","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"}, {nome:"Branco",img:"https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p26",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Espelho de Maquiagem LED",imgs:["https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 59,90",pix:"R$ 59,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e acessórios"],desc:`<p><b>Espelho de Maquiagem LED</b></p><p>Espelho com iluminação LED para maquiagem e cuidados diários.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Beleza e acessórios","Cores/Opções: Branco, Rosa","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Branco",img:"https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=80"}, {nome:"Rosa",img:"https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p27",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Organizador Giratório de Maquiagem",imgs:["https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 59,90",pix:"R$ 59,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Casa e organização"],desc:`<p><b>Organizador Giratório de Maquiagem</b></p><p>Organizador giratório para cosméticos, pincéis e acessórios.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Casa e organização","Cores/Opções: Transparente, Rosa","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Transparente",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"}, {nome:"Rosa",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p28",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Kit Pincéis de Maquiagem 12 Peças",imgs:["https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 39,90",pix:"R$ 39,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Maquiagem"],desc:`<p><b>Kit Pincéis de Maquiagem 12 Peças</b></p><p>Conjunto de pincéis para aplicação e acabamento de maquiagem.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Maquiagem","Cores/Opções: Rosa, Nude, Preto","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"}, {nome:"Nude",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"}, {nome:"Preto",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p29",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Necessaire Organizadora Grande",imgs:["https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 34,90",pix:"R$ 34,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Necessaire Organizadora Grande</b></p><p>Necessaire com compartimentos para organizar itens de beleza e viagem.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Rosa, Preto, Lilás","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80"}, {nome:"Preto",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80"}, {nome:"Lilás",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p30",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Bolsa Feminina Transversal",imgs:["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 89,90",pix:"R$ 89,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Bolsa Feminina Transversal</b></p><p>Bolsa transversal compacta para uso diário. Confira medidas e material na ficha do fornecedor.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Preta, Bege, Caramelo","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Preta",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"}, {nome:"Bege",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"}, {nome:"Caramelo",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p31",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Relógio Feminino Minimalista",imgs:["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 109,90",pix:"R$ 109,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Relógio Feminino Minimalista</b></p><p>Relógio de estilo minimalista. Consulte dimensões, material e resistência informada pelo fabricante.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Dourado, Prata, Rosé","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Dourado",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"}, {nome:"Prata",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"}, {nome:"Rosé",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p32",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Fone Bluetooth com Case",imgs:["https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 69,90",pix:"R$ 69,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Tecnologia"],desc:`<p><b>Fone Bluetooth com Case</b></p><p>Fone sem fio com estojo carregador. Confira autonomia e compatibilidade do modelo.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Tecnologia","Cores/Opções: Branco, Preto, Rosa","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Branco",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80"}, {nome:"Preto",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80"}, {nome:"Rosa",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p33",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Mini Impressora Térmica Portátil",imgs:["https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 99,90",pix:"R$ 99,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Tecnologia e papelaria"],desc:`<p><b>Mini Impressora Térmica Portátil</b></p><p>Mini impressora portátil para etiquetas e anotações. Verifique tipo de papel e conexão.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Tecnologia e papelaria","Cores/Opções: Rosa, Branco","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80"}, {nome:"Branco",img:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p34",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Garrafa Térmica com Display LED",imgs:["https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 49,90",pix:"R$ 49,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios e bem-estar"],desc:`<p><b>Garrafa Térmica com Display LED</b></p><p>Garrafa térmica com indicador de temperatura na tampa. Capacidade conforme a opção escolhida.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Acessórios e bem-estar","Cores/Opções: Rosa, Preta, Branca","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80"}, {nome:"Preta",img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80"}, {nome:"Branca",img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p35",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Luminária LED de Mesa Touch",imgs:["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 69,90",pix:"R$ 69,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Casa e decoração"],desc:`<p><b>Luminária LED de Mesa Touch</b></p><p>Luminária de mesa com acionamento touch para quarto, estudo ou penteadeira.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Casa e decoração","Cores/Opções: Rosa, Branca","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80"}, {nome:"Branca",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p36",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Kit Acessórios de Cabelo",imgs:["https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 29,90",pix:"R$ 29,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Kit Acessórios de Cabelo</b></p><p>Kit de acessórios para penteados e finalização. Itens e cores conforme composição do kit.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Sortido","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Sortido",img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p37",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Escova Alisadora Elétrica",imgs:["https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 89,90",pix:"R$ 89,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e cabelo"],desc:`<p><b>Escova Alisadora Elétrica</b></p><p>Escova elétrica para auxiliar na modelagem dos fios. Verifique voltagem e temperatura máxima.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Beleza e cabelo","Cores/Opções: Rosa, Preta","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"}, {nome:"Preta",img:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p38",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Kit Frascos de Viagem",imgs:["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 24,90",pix:"R$ 24,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Viagem e organização"],desc:`<p><b>Kit Frascos de Viagem</b></p><p>Frascos reutilizáveis para levar produtos de higiene e beleza em viagens.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Viagem e organização","Cores/Opções: Rosa, Transparente","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"}, {nome:"Transparente",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
-{id:"p39",link:"",off:"Oferta",restam:99,vendo:0,titulo:"Luz Ring Light com Suporte",imgs:["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"],velho:"",preco:"R$ 69,90",pix:"R$ 69,90",parc:"consulte condições",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Tecnologia e beleza"],desc:`<p><b>Luz Ring Light com Suporte</b></p><p>Iluminação auxiliar para maquiagem, fotos e vídeos. Confira tamanho e acessórios incluídos.</p><p>Imagem ilustrativa. Consulte as especificações e condições do fornecedor antes da compra.</p>`,specs:["Categoria: Tecnologia e beleza","Cores/Opções: Rosa, Preta","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"}, {nome:"Preta",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true}
+{id:"p22",link:"",off:"30% OFF",restam:99,vendo:0,titulo:"Escova Secadora 5 em 1",imgs:["https://promart.vteximg.com.br/arquivos/ids/7514494-1000-1000/image-4ab4794b9cd14922877640831013e089.jpg?v=638325621010870000"],velho:"R$ 79,90",preco:"R$ 55,93",pix:"R$ 53,13",parc:"em 12x R$ 4,66",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e cabelo"],desc:`<p><b>Escova secadora multifuncional 5 em 1.</b></p><p>Acessório elétrico de beleza desenvolvido para auxiliar na secagem e modelagem dos cabelos, reunindo diferentes cabeças ou acessórios em um único conjunto, conforme a composição do kit.</p><p>Os acessórios, a potência, as temperaturas, a voltagem e as funções variam conforme o fabricante e a versão. Confira essas informações e as instruções de segurança antes de utilizar.</p>`,specs:["Categoria: Beleza e cabelo","Cores/Opções: Rosa, Preto","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://promart.vteximg.com.br/arquivos/ids/7514494-1000-1000/image-4ab4794b9cd14922877640831013e089.jpg?v=638325621010870000"}, {nome:"Preto",img:"https://promart.vteximg.com.br/arquivos/ids/7514494-1000-1000/image-4ab4794b9cd14922877640831013e089.jpg?v=638325621010870000"}],catalogoNovo:true},
+{id:"p23",link:"",off:"37% OFF",restam:99,vendo:0,titulo:"Modelador de Cachos Automático",imgs:["https://ikesaki.vtexassets.com/arquivos/ids/352963-800-auto?aspect=true&height=auto&v=638755796786700000&width=800"],velho:"R$ 99,90",preco:"R$ 62,94",pix:"R$ 59,79",parc:"em 12x R$ 5,24",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e cabelo"],desc:`<p><b>Modelador de cachos automático.</b></p><p>Aparelho elétrico desenvolvido para formar cachos e ondas com auxílio de aquecimento e mecanismo de modelagem automática. O resultado depende do tipo de cabelo, da técnica e da temperatura selecionada.</p><p>Verifique a voltagem, as faixas de temperatura, o tempo de modelagem, os recursos de segurança e as instruções do fabricante. Não utilize em cabelos molhados, salvo indicação expressa do manual.</p>`,specs:["Categoria: Beleza e cabelo","Cores/Opções: Rosa, Preto","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://ikesaki.vtexassets.com/arquivos/ids/352963-800-auto?aspect=true&height=auto&v=638755796786700000&width=800"}, {nome:"Preto",img:"https://ikesaki.vtexassets.com/arquivos/ids/352963-800-auto?aspect=true&height=auto&v=638755796786700000&width=800"}],catalogoNovo:true},
+{id:"p24",link:"",off:"23% OFF",restam:99,vendo:0,titulo:"Kit Skincare Facial 5 Peças",imgs:["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"],velho:"R$ 69,90",preco:"R$ 53,82",pix:"R$ 51,13",parc:"em 12x R$ 4,48",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Cuidados com a pele"],desc:`<p><b>Kit de skincare facial com cinco peças.</b></p><p>Conjunto de itens para complementar uma rotina de cuidados faciais. A composição exata, os materiais, os produtos e suas finalidades dependem da versão do kit.</p><p>Consulte as fotos e a relação de itens incluídos. Verifique ingredientes, modo de uso, cuidados e indicação do fabricante, especialmente em caso de pele sensível.</p>`,specs:["Categoria: Cuidados com a pele","Cores/Opções: Kit completo","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Kit completo",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
+{id:"p25",link:"",off:"30% OFF",restam:99,vendo:0,titulo:"Massageador Facial Elétrico",imgs:["https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"],velho:"R$ 49,90",preco:"R$ 34,93",pix:"R$ 33,18",parc:"em 12x R$ 2,91",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Cuidados pessoais"],desc:`<p><b>Massageador facial elétrico.</b></p><p>Acessório de autocuidado destinado a auxiliar na massagem da região do rosto. O formato, os modos de funcionamento, a alimentação e os acessórios podem variar conforme o modelo.</p><p>Utilize conforme o manual e evite aplicar sobre áreas irritadas ou lesionadas. O aparelho não substitui tratamentos dermatológicos.</p>`,specs:["Categoria: Cuidados pessoais","Cores/Opções: Rosa, Branco","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"}, {nome:"Branco",img:"https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"}],catalogoNovo:true},
+{id:"p26",link:"",off:"37% OFF",restam:99,vendo:0,titulo:"Espelho de Maquiagem LED",imgs:["https://i5.walmartimages.com/seo/INSMART-LED-Makeup-Mirror-with-Lights-3-Color-Lighting-Wireless-Charging-Base-45-Rotation_39ecdd21-f448-4215-a401-90e3328e37fc.7323cf5181f757739080002ce8a12ada.jpeg"],velho:"R$ 59,90",preco:"R$ 37,74",pix:"R$ 35,85",parc:"em 12x R$ 3,14",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e acessórios"],desc:`<p><b>Espelho de maquiagem com iluminação LED.</b></p><p>Espelho com iluminação integrada para facilitar a visualização durante a maquiagem e os cuidados pessoais. O tipo de alimentação, intensidade e tonalidade da luz, ampliação e ajustes de posição variam conforme o modelo.</p><p>Confira nas imagens e na ficha do produto as dimensões, a forma de alimentação e os acessórios incluídos.</p>`,specs:["Categoria: Beleza e acessórios","Cores/Opções: Branco, Rosa","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Branco",img:"https://i5.walmartimages.com/seo/INSMART-LED-Makeup-Mirror-with-Lights-3-Color-Lighting-Wireless-Charging-Base-45-Rotation_39ecdd21-f448-4215-a401-90e3328e37fc.7323cf5181f757739080002ce8a12ada.jpeg"}, {nome:"Rosa",img:"https://i5.walmartimages.com/seo/INSMART-LED-Makeup-Mirror-with-Lights-3-Color-Lighting-Wireless-Charging-Base-45-Rotation_39ecdd21-f448-4215-a401-90e3328e37fc.7323cf5181f757739080002ce8a12ada.jpeg"}],catalogoNovo:true},
+{id:"p27",link:"",off:"23% OFF",restam:99,vendo:0,titulo:"Organizador Giratório de Maquiagem",imgs:["https://a-static.mlcdn.com.br/800x800/organizador-de-maquiagem-giratorio-360o-3d-diamantado-acrilico-resistente-organizador-maquiagem-360graus/tresirmaoscomercio/organizadormaquiagem3/abb0c96c0edb4e1c571ad09cd3a7bb6e.jpeg"],velho:"R$ 59,90",preco:"R$ 46,12",pix:"R$ 43,81",parc:"em 12x R$ 3,84",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Casa e organização"],desc:`<p><b>Organizador giratório para maquiagem e cosméticos.</b></p><p>Organizador com base giratória para acomodar e facilitar o acesso a maquiagens, pincéis, frascos e acessórios de beleza. A quantidade de divisórias e a capacidade dependem do tamanho e do formato do modelo.</p><p>Confira as medidas e a disposição dos compartimentos nas imagens do anúncio.</p>`,specs:["Categoria: Casa e organização","Cores/Opções: Transparente, Rosa","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Transparente",img:"https://a-static.mlcdn.com.br/800x800/organizador-de-maquiagem-giratorio-360o-3d-diamantado-acrilico-resistente-organizador-maquiagem-360graus/tresirmaoscomercio/organizadormaquiagem3/abb0c96c0edb4e1c571ad09cd3a7bb6e.jpeg"}, {nome:"Rosa",img:"https://a-static.mlcdn.com.br/800x800/organizador-de-maquiagem-giratorio-360o-3d-diamantado-acrilico-resistente-organizador-maquiagem-360graus/tresirmaoscomercio/organizadormaquiagem3/abb0c96c0edb4e1c571ad09cd3a7bb6e.jpeg"}],catalogoNovo:true},
+{id:"p28",link:"",off:"30% OFF",restam:99,vendo:0,titulo:"Kit Pincéis de Maquiagem 12 Peças",imgs:["https://bizweb.dktcdn.net/100/141/194/files/sg-11134201-7rbl1-lp7ulgp340egeb.jpg?v=1713610816815"],velho:"R$ 39,90",preco:"R$ 27,93",pix:"R$ 26,53",parc:"em 12x R$ 2,33",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Maquiagem"],desc:`<p><b>Kit de 12 pincéis para maquiagem.</b></p><p>Conjunto de pincéis para auxiliar na aplicação e no acabamento de produtos de maquiagem, como base, pó, blush, sombra e outros, de acordo com os formatos incluídos no kit.</p><p>O formato e a função de cada pincel, assim como o material das cerdas e do cabo, devem ser conferidos nas fotos e na descrição do fornecedor.</p>`,specs:["Categoria: Maquiagem","Cores/Opções: Rosa, Nude, Preto","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://bizweb.dktcdn.net/100/141/194/files/sg-11134201-7rbl1-lp7ulgp340egeb.jpg?v=1713610816815"}, {nome:"Nude",img:"https://bizweb.dktcdn.net/100/141/194/files/sg-11134201-7rbl1-lp7ulgp340egeb.jpg?v=1713610816815"}, {nome:"Preto",img:"https://bizweb.dktcdn.net/100/141/194/files/sg-11134201-7rbl1-lp7ulgp340egeb.jpg?v=1713610816815"}],catalogoNovo:true},
+{id:"p29",link:"",off:"37% OFF",restam:99,vendo:0,titulo:"Necessaire Organizadora Grande",imgs:["https://i5.walmartimages.com/asr/09c651f7-2132-4176-b866-ff451a30ca89.e3460d1ee3ff5ed31a75d5ef4805069e.jpeg"],velho:"R$ 34,90",preco:"R$ 21,99",pix:"R$ 20,89",parc:"em 12x R$ 1,83",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Necessaire organizadora grande.</b></p><p>Bolsa organizadora para guardar e transportar itens de higiene pessoal, maquiagem e acessórios em viagens ou no dia a dia. A divisão interna, o material e o sistema de fechamento variam conforme o modelo.</p><p>Confira as dimensões, os compartimentos e o material nas imagens do anúncio antes da compra.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Rosa, Preto, Lilás","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://i5.walmartimages.com/asr/09c651f7-2132-4176-b866-ff451a30ca89.e3460d1ee3ff5ed31a75d5ef4805069e.jpeg"}, {nome:"Preto",img:"https://i5.walmartimages.com/asr/09c651f7-2132-4176-b866-ff451a30ca89.e3460d1ee3ff5ed31a75d5ef4805069e.jpeg"}, {nome:"Lilás",img:"https://i5.walmartimages.com/asr/09c651f7-2132-4176-b866-ff451a30ca89.e3460d1ee3ff5ed31a75d5ef4805069e.jpeg"}],catalogoNovo:true},
+{id:"p30",link:"",off:"23% OFF",restam:99,vendo:0,titulo:"Bolsa Feminina Transversal",imgs:["https://urbanna.com.br/cdn/shop/files/Bolsa_Transversal_Santa_Lolla_Preta_Aba_E_Alca_Regulavel-0470.5f51.037b.jpg?crop=center&height=2000&v=1776373397&width=2000"],velho:"R$ 89,90",preco:"R$ 69,22",pix:"R$ 65,76",parc:"em 12x R$ 5,77",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Bolsa feminina transversal.</b></p><p>Bolsa de uso diário com alça para carregar transversalmente, mantendo os pertences pessoais organizados e próximos ao corpo. O tamanho, o material, os bolsos e o tipo de fechamento dependem do modelo anunciado.</p><p>Consulte as medidas e as imagens para verificar o espaço interno e os detalhes do acabamento.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Preta, Bege, Caramelo","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Preta",img:"https://urbanna.com.br/cdn/shop/files/Bolsa_Transversal_Santa_Lolla_Preta_Aba_E_Alca_Regulavel-0470.5f51.037b.jpg?crop=center&height=2000&v=1776373397&width=2000"}, {nome:"Bege",img:"https://urbanna.com.br/cdn/shop/files/Bolsa_Transversal_Santa_Lolla_Preta_Aba_E_Alca_Regulavel-0470.5f51.037b.jpg?crop=center&height=2000&v=1776373397&width=2000"}, {nome:"Caramelo",img:"https://urbanna.com.br/cdn/shop/files/Bolsa_Transversal_Santa_Lolla_Preta_Aba_E_Alca_Regulavel-0470.5f51.037b.jpg?crop=center&height=2000&v=1776373397&width=2000"}],catalogoNovo:true},
+{id:"p31",link:"",off:"30% OFF",restam:99,vendo:0,titulo:"Relógio Feminino Minimalista",imgs:["https://acdn.mitiendanube.com/stores/001/116/055/products/171267964966156ae160a64-32a28fe1456afaa47c17126823141737-640-0.jpg"],velho:"R$ 109,90",preco:"R$ 76,93",pix:"R$ 73,08",parc:"em 12x R$ 6,41",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Relógio feminino de estilo minimalista.</b></p><p>Relógio de visual discreto, pensado para complementar produções casuais ou sociais. O tipo de mecanismo, material da caixa e da pulseira, dimensões e resistência à água variam conforme o modelo.</p><p>Confira as especificações e as medidas informadas pelo fornecedor antes da compra.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Dourado, Prata, Rosé","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Dourado",img:"https://acdn.mitiendanube.com/stores/001/116/055/products/171267964966156ae160a64-32a28fe1456afaa47c17126823141737-640-0.jpg"}, {nome:"Prata",img:"https://acdn.mitiendanube.com/stores/001/116/055/products/171267964966156ae160a64-32a28fe1456afaa47c17126823141737-640-0.jpg"}, {nome:"Rosé",img:"https://acdn.mitiendanube.com/stores/001/116/055/products/171267964966156ae160a64-32a28fe1456afaa47c17126823141737-640-0.jpg"}],catalogoNovo:true},
+{id:"p32",link:"",off:"37% OFF",restam:99,vendo:0,titulo:"Fone Bluetooth com Case",imgs:["https://gazin-marketplace.s3.amazonaws.com/midias/imagens/2023/04/fone-de-ouvido-auricular-jbl-wave-buds-bluetooth-microfone-integrado-082304170345.jpg"],velho:"R$ 69,90",preco:"R$ 44,04",pix:"R$ 41,84",parc:"em 12x R$ 3,67",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Tecnologia"],desc:`<p><b>Fone de ouvido Bluetooth sem fio com estojo de carregamento.</b></p><p>Fones compactos para reprodução de áudio e chamadas em dispositivos compatíveis. O estojo permite guardar os fones e recarregá-los entre os usos.</p><p>Versão Bluetooth, autonomia, tipo de conexão, controles e compatibilidade dependem do modelo exato. Confira essas informações na ficha técnica e no conteúdo da embalagem.</p>`,specs:["Categoria: Tecnologia","Cores/Opções: Branco, Preto, Rosa","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Branco",img:"https://gazin-marketplace.s3.amazonaws.com/midias/imagens/2023/04/fone-de-ouvido-auricular-jbl-wave-buds-bluetooth-microfone-integrado-082304170345.jpg"}, {nome:"Preto",img:"https://gazin-marketplace.s3.amazonaws.com/midias/imagens/2023/04/fone-de-ouvido-auricular-jbl-wave-buds-bluetooth-microfone-integrado-082304170345.jpg"}, {nome:"Rosa",img:"https://gazin-marketplace.s3.amazonaws.com/midias/imagens/2023/04/fone-de-ouvido-auricular-jbl-wave-buds-bluetooth-microfone-integrado-082304170345.jpg"}],catalogoNovo:true},
+{id:"p33",link:"",off:"23% OFF",restam:99,vendo:0,titulo:"Mini Impressora Térmica Portátil",imgs:["https://carrefourbr.vtexassets.com/arquivos/ids/192892596/image-0.jpg?v=638847900305970000"],velho:"R$ 99,90",preco:"R$ 76,92",pix:"R$ 73,07",parc:"em 12x R$ 6,41",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Tecnologia e papelaria"],desc:`<p><b>Mini impressora térmica portátil.</b></p><p>Impressora compacta que utiliza papel térmico para produzir impressões sem cartuchos de tinta, conforme o tipo de papel compatível. Pode ser usada para anotações, etiquetas ou imagens simples, de acordo com o aplicativo e o modelo.</p><p>Verifique largura e tipo de papel, resolução, conexão (Bluetooth ou outra), compatibilidade do aplicativo e se o rolo de papel acompanha o produto.</p>`,specs:["Categoria: Tecnologia e papelaria","Cores/Opções: Rosa, Branco","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://carrefourbr.vtexassets.com/arquivos/ids/192892596/image-0.jpg?v=638847900305970000"}, {nome:"Branco",img:"https://carrefourbr.vtexassets.com/arquivos/ids/192892596/image-0.jpg?v=638847900305970000"}],catalogoNovo:true},
+{id:"p34",link:"",off:"30% OFF",restam:99,vendo:0,titulo:"Garrafa Térmica com Display LED",imgs:["https://a-static.mlcdn.com.br/420x420/garrafa-termica-com-led-em-inox-500ml-agua-cerveja-cafe-com-termometro-digital-garrafa-termica/realltree/grte028/46af01fd683d19b6fb57f1f23bc0c766.jpeg"],velho:"R$ 49,90",preco:"R$ 34,93",pix:"R$ 33,18",parc:"em 12x R$ 2,91",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios e bem-estar"],desc:`<p><b>Garrafa térmica com display LED na tampa.</b></p><p>Garrafa para transportar bebidas com tampa que exibe a temperatura indicada por um visor digital. A capacidade, o material interno, o tempo de conservação térmica e a alimentação do display variam conforme o modelo.</p><p>Confira a capacidade da opção escolhida e as instruções de limpeza. Não mergulhe a tampa eletrônica em água, salvo indicação do fabricante.</p>`,specs:["Categoria: Acessórios e bem-estar","Cores/Opções: Rosa, Preta, Branca","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://a-static.mlcdn.com.br/420x420/garrafa-termica-com-led-em-inox-500ml-agua-cerveja-cafe-com-termometro-digital-garrafa-termica/realltree/grte028/46af01fd683d19b6fb57f1f23bc0c766.jpeg"}, {nome:"Preta",img:"https://a-static.mlcdn.com.br/420x420/garrafa-termica-com-led-em-inox-500ml-agua-cerveja-cafe-com-termometro-digital-garrafa-termica/realltree/grte028/46af01fd683d19b6fb57f1f23bc0c766.jpeg"}, {nome:"Branca",img:"https://a-static.mlcdn.com.br/420x420/garrafa-termica-com-led-em-inox-500ml-agua-cerveja-cafe-com-termometro-digital-garrafa-termica/realltree/grte028/46af01fd683d19b6fb57f1f23bc0c766.jpeg"}],catalogoNovo:true},
+{id:"p35",link:"",off:"37% OFF",restam:99,vendo:0,titulo:"Luminária LED de Mesa Touch",imgs:["https://product-hub-prd.madeiramadeira.com.br/964656398/images/ef38ce41-aaa8-4fdb-a6a9-6ced380a738095f410adstandardresolution.jpg?bg-color=FFF&canvas=1%3A1&width=500"],velho:"R$ 69,90",preco:"R$ 44,04",pix:"R$ 41,84",parc:"em 12x R$ 3,67",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Casa e decoração"],desc:`<p><b>Luminária LED de mesa com acionamento touch.</b></p><p>Luminária compacta para iluminação auxiliar em mesas de estudo, trabalho, quarto ou penteadeira. O acionamento por toque permite controlar as funções disponíveis no modelo.</p><p>Confira níveis de brilho, tonalidades de luz, tipo de alimentação, autonomia (se possuir bateria) e acessórios incluídos.</p>`,specs:["Categoria: Casa e decoração","Cores/Opções: Rosa, Branca","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://product-hub-prd.madeiramadeira.com.br/964656398/images/ef38ce41-aaa8-4fdb-a6a9-6ced380a738095f410adstandardresolution.jpg?bg-color=FFF&canvas=1%3A1&width=500"}, {nome:"Branca",img:"https://product-hub-prd.madeiramadeira.com.br/964656398/images/ef38ce41-aaa8-4fdb-a6a9-6ced380a738095f410adstandardresolution.jpg?bg-color=FFF&canvas=1%3A1&width=500"}],catalogoNovo:true},
+{id:"p36",link:"",off:"23% OFF",restam:99,vendo:0,titulo:"Kit Acessórios de Cabelo",imgs:["https://media.kohlsimg.com/is/image/kohls/7506129?hei=1000&op_sharpen=1&wid=1000"],velho:"R$ 29,90",preco:"R$ 23,02",pix:"R$ 21,87",parc:"em 12x R$ 1,92",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Acessórios"],desc:`<p><b>Kit de acessórios para cabelo.</b></p><p>Conjunto de acessórios para prender, organizar e finalizar penteados. A quantidade, os tipos de peças, os materiais e as cores variam conforme a composição do kit.</p><p>Consulte as fotos e a relação de itens incluídos na variante selecionada.</p>`,specs:["Categoria: Acessórios","Cores/Opções: Sortido","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Sortido",img:"https://media.kohlsimg.com/is/image/kohls/7506129?hei=1000&op_sharpen=1&wid=1000"}],catalogoNovo:true},
+{id:"p37",link:"",off:"30% OFF",restam:99,vendo:0,titulo:"Escova Alisadora Elétrica",imgs:["https://cdn.awsli.com.br/800x800/943/943085/produto/310736161/987_3825_capa-c7raualq0b.png"],velho:"R$ 89,90",preco:"R$ 62,93",pix:"R$ 59,78",parc:"em 12x R$ 5,24",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Beleza e cabelo"],desc:`<p><b>Escova alisadora elétrica.</b></p><p>Aparelho de aquecimento em formato de escova, desenvolvido para auxiliar no alinhamento e na modelagem dos fios durante a escovação. O resultado depende do tipo de cabelo e da técnica utilizada.</p><p>Confira a voltagem, a faixa de temperatura, o tempo de aquecimento e os recursos de segurança do modelo. Utilize conforme as orientações do fabricante.</p>`,specs:["Categoria: Beleza e cabelo","Cores/Opções: Rosa, Preta","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://cdn.awsli.com.br/800x800/943/943085/produto/310736161/987_3825_capa-c7raualq0b.png"}, {nome:"Preta",img:"https://cdn.awsli.com.br/800x800/943/943085/produto/310736161/987_3825_capa-c7raualq0b.png"}],catalogoNovo:true},
+{id:"p38",link:"",off:"37% OFF",restam:99,vendo:0,titulo:"Kit Frascos de Viagem",imgs:["https://lojabagaggio.vteximg.com.br/arquivos/ids/2380917-620-620/0161505605001---FRASCO-DE-VIAGEM-SILICONE--SORTIDO-U--1-.jpg?v=639004605481930000"],velho:"R$ 24,90",preco:"R$ 15,69",pix:"R$ 14,91",parc:"em 12x R$ 1,31",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Viagem e organização"],desc:`<p><b>Kit de frascos reutilizáveis para viagem.</b></p><p>Conjunto de recipientes compactos para transportar pequenas quantidades de produtos de higiene e cuidados pessoais. Os formatos, capacidades e tipos de tampa variam conforme a composição do kit.</p><p>Confira o volume de cada frasco, o material e se os recipientes são adequados ao tipo de produto que pretende armazenar.</p>`,specs:["Categoria: Viagem e organização","Cores/Opções: Rosa, Transparente","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://lojabagaggio.vteximg.com.br/arquivos/ids/2380917-620-620/0161505605001---FRASCO-DE-VIAGEM-SILICONE--SORTIDO-U--1-.jpg?v=639004605481930000"}, {nome:"Transparente",img:"https://lojabagaggio.vteximg.com.br/arquivos/ids/2380917-620-620/0161505605001---FRASCO-DE-VIAGEM-SILICONE--SORTIDO-U--1-.jpg?v=639004605481930000"}],catalogoNovo:true},
+{id:"p39",link:"",off:"23% OFF",restam:99,vendo:0,titulo:"Luz Ring Light com Suporte",imgs:["https://product-hub-prd.madeiramadeira.com.br/589659613/images/9ac58885-0466-4fe4-bd57-99715e55a0dc12b5b765da55b0a6ea4f0ef86.jpeg"],velho:"R$ 69,90",preco:"R$ 53,82",pix:"R$ 51,13",parc:"em 12x R$ 4,48",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Tecnologia e beleza"],desc:`<p><b>Ring light com suporte.</b></p><p>Iluminador circular para produzir luz auxiliar em maquiagem, fotografias, chamadas de vídeo e gravações. O tamanho do aro, a intensidade e tonalidade da luz, os ajustes e a altura do suporte variam conforme o modelo.</p><p>Confira as dimensões, a alimentação, os controles e os acessórios incluídos antes da compra.</p>`,specs:["Categoria: Tecnologia e beleza","Cores/Opções: Rosa, Preta","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quais opções estão disponíveis?","As opções disponíveis aparecem nos seletores desta página."],["Este produto já tem avaliações?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://product-hub-prd.madeiramadeira.com.br/589659613/images/9ac58885-0466-4fe4-bd57-99715e55a0dc12b5b765da55b0a6ea4f0ef86.jpeg"}, {nome:"Preta",img:"https://product-hub-prd.madeiramadeira.com.br/589659613/images/9ac58885-0466-4fe4-bd57-99715e55a0dc12b5b765da55b0a6ea4f0ef86.jpeg"}],catalogoNovo:true}
+,{id:"p40",link:"",off:"50% OFF",restam:99,vendo:0,titulo:"Smartwatch Feminino BETTDOW 1,27\" com Caixa Metálica e Pulseira Rosa",imgs:["https://down-br.img.susercontent.com/file/br-11134207-81z1k-mgqcr7wz629sde"],velho:"R$ 239,99",preco:"R$ 120,00",pix:"R$ 114,00",parc:"em 10x R$ 12,00",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Smartwatches"],desc:`<p><b>Smartwatch feminino BETTDOW com tela redonda LCD de 1,27 polegada e acabamento delicado.</b></p><p>O modelo anunciado apresenta caixa em liga metálica, pulseira de silicone e resistência à água IP68. A tela tem brilho informado de 450 nits e permite personalização com mostradores. É uma opção para acompanhar notificações e atividades do dia a dia, conforme os recursos disponíveis no modelo e no aplicativo compatível.</p><p>Antes do uso em água, confira as orientações do fabricante sobre os limites da proteção IP68. Funções de monitoramento são informativas e não substituem equipamentos ou avaliação médica.</p>`,specs:["Marca: BETTDOW","Tela: LCD redonda de 1,27 polegada","Brilho anunciado: 450 nits","Caixa: liga metálica","Pulseira: silicone","Proteção anunciada: IP68","Vendido por: Lojinha da Jô"],revs:[],qs:[["Qual é o tamanho da tela?","A tela redonda LCD tem 1,27 polegada."],["O relógio é resistente à água?","O anúncio informa proteção IP68. Consulte as orientações do fabricante antes de expor o relógio à água."],["Este produto já tem avaliações na Lojinha da Jô?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Rosa",img:"https://down-br.img.susercontent.com/file/br-11134207-81z1k-mgqcr7wz629sde"}],catalogoNovo:true},
+{id:"p41",link:"",off:"50% OFF",restam:99,vendo:0,titulo:"Smartwatch HW Mini 2 41mm com Kit de 7 Pulseiras",imgs:["https://down-br.img.susercontent.com/file/br-11134207-7r98o-m0chbtz1lnj10f"],velho:"R$ 169,99",preco:"R$ 85,00",pix:"R$ 80,75",parc:"em 10x R$ 8,50",nota:"—",aval:"0",vendas:"Novo no catálogo",vendedor:"Lojinha da Jô",lider:"Atendimento da loja",rep:0,pos:"—",vendasTxt:"Novo produto",cat:["Smartwatches"],desc:`<p><b>Smartwatch HW Mini 2 de 41 mm acompanhado de um kit com sete pulseiras intercambiáveis.</b></p><p>O conjunto foi pensado para variar o visual do relógio conforme a ocasião, com opções de pulseiras em diferentes cores e estilos. O smartwatch possui conexão Bluetooth e recursos de notificações quando pareado a um smartphone compatível.</p><p>As funções avançadas anunciadas em alguns anúncios, como GPS ou integração com assistentes de inteligência artificial, podem variar conforme a versão e o aplicativo. Confirme a compatibilidade e os recursos disponíveis antes da compra.</p>`,specs:["Modelo: HW Mini 2","Tamanho da caixa: 41 mm","Acompanha: 7 pulseiras","Conexão: Bluetooth","Compatibilidade anunciada: Android e iOS (conforme aplicativo)","Vendido por: Lojinha da Jô"],revs:[],qs:[["Quantas pulseiras acompanham?","O kit anunciado acompanha sete pulseiras intercambiáveis."],["Funciona com Android e iPhone?","A compatibilidade depende do aplicativo e da versão do relógio. Consulte as instruções incluídas no produto."],["Este produto já tem avaliações na Lojinha da Jô?","Este produto é novo no catálogo e ainda não possui avaliações de clientes."]],variantes:[{nome:"Kit com 7 pulseiras",img:"https://down-br.img.susercontent.com/file/br-11134207-7r98o-m0chbtz1lnj10f"}],catalogoNovo:true}
+
 ];
 
 const $ = s => document.querySelector(s);
@@ -1302,6 +1279,36 @@ function imgDoItem(p, it){
   return p.imgs[0];
 }
 
+function obterFimOferta(id){
+  var chave = 'lojinha_j_o_fim_oferta_' + id;
+  var fim = 0;
+  try { fim = Number(localStorage.getItem(chave) || 0); } catch(e) {}
+  if(!fim || !isFinite(fim) || fim <= Date.now()){
+    fim = Date.now() + (2 + Math.random()*9) * 3600000;
+    try { localStorage.setItem(chave, String(fim)); } catch(e) {}
+  }
+  return fim;
+}
+function atualizarContagemOferta(el, id, prefixo){
+  if(!el || el.dataset.contagemOfertaAtiva === '1') return;
+  el.dataset.contagemOfertaAtiva = '1';
+  function tick(){
+    if(!el.isConnected) return;
+    var fim = obterFimOferta(id), d = Math.max(0, fim - Date.now());
+    var h = Math.floor(d/3600000), m = Math.floor(d%3600000/60000), sec = Math.floor(d%60000/1000);
+    var valor = [h,m,sec].map(function(v){ return String(v).padStart(2,'0'); }).join(':');
+    if(prefixo) el.textContent = prefixo + valor; else el.textContent = valor;
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+function iniciarContadoresCards(raiz){
+  (raiz || document).querySelectorAll('.card').forEach(function(card){
+    var id = card.getAttribute('data-id'), el = card.querySelector('.timer b');
+    if(id && el) atualizarContagemOferta(el, id, '');
+  });
+}
+
 function cardHTML(p){
   return '<div class="card" data-id="'+p.id+'">'
   + '<span class="tag">'+p.off+'</span><span class="restam">Restam '+p.restam+'</span>'
@@ -1319,32 +1326,46 @@ function cardHTML(p){
   + '</div></div>';
 }
 
+function categoriaPrincipal(p){
+  var tituloProduto = (p.titulo || '').toLowerCase();
+  /* Relógios inteligentes, incluindo Apple Watch e linhas G-Shock, ficam na seção exclusiva. */
+  if(/smart\s?watch|apple\s?watch|g-?shock.*watch/.test(tituloProduto) && !/^pulseira/.test(tituloProduto)) return 'Smartwatches';
+  var origem = (p.cat && p.cat[0] ? p.cat[0] : '').toLowerCase();
+  if(origem.indexOf('celulares') >= 0) return 'Celulares';
+  if(origem.indexOf('informática') >= 0) return 'Informática';
+  if(origem.indexOf('esportes') >= 0) return 'Esportes e fitness';
+  if(origem.indexOf('games') >= 0) return 'Games e consoles';
+  if(origem.indexOf('casa') >= 0) return 'Casa e decoração';
+  if(origem.indexOf('beleza') >= 0 || origem.indexOf('cuidados') >= 0 || origem.indexOf('maquiagem') >= 0) return 'Beleza e cuidados pessoais';
+  if(origem.indexOf('acessórios') >= 0 || origem.indexOf('relógios') >= 0) return 'Acessórios e relógios';
+  if(origem.indexOf('tecnologia') >= 0) return 'Tecnologia';
+  if(origem.indexOf('viagem') >= 0) return 'Viagem e organização';
+  if(origem.indexOf('eletrônicos') >= 0) return 'Eletrônicos e áudio';
+  return 'Outros produtos';
+}
+
 function montarHome(){
-  $("#gridHome").innerHTML = P.map(cardHTML).join("");
-  document.querySelectorAll('.card').forEach(function(card){
-    var tEl = card.querySelector('.timer b');
+  var grupos = {};
+  P.forEach(function(p){
+    var nome = categoriaPrincipal(p);
+    if(!grupos[nome]) grupos[nome] = [];
+    grupos[nome].push(p);
+  });
+  var ordem = ['Celulares','Smartwatches','Informática','Eletrônicos e áudio','Games e consoles','Casa e decoração','Beleza e cuidados pessoais','Acessórios e relógios','Tecnologia','Esportes e fitness','Viagem e organização','Outros produtos'];
+  var secoes = ordem.filter(function(nome){ return grupos[nome] && grupos[nome].length; });
+  Object.keys(grupos).forEach(function(nome){ if(secoes.indexOf(nome) < 0) secoes.push(nome); });
+  $("#gridHome").innerHTML = secoes.map(function(nome){
+    return '<section class="home-categoria"><div class="home-categoria-cab"><h2>'+nome+'</h2><a href="'+MLS(nome)+'">Ver todos</a></div><div class="grid-home-categoria">'+grupos[nome].map(cardHTML).join('')+'</div></section>';
+  }).join('');
+  iniciarContadoresCards(document.getElementById('view-home'));
+  document.querySelectorAll('#view-home .card').forEach(function(card){
     var vEl = card.querySelector('.vendo');
-    var rEl = card.querySelector('.restam');
-    var fim = Date.now() + (2 + Math.random()*9) * 3600000;
-    (function tick(){
-      var d = fim - Date.now();
-      if(d <= 0){ fim = Date.now() + (2 + Math.random()*9)*3600000; d = fim - Date.now(); }
-      var h = Math.floor(d/3600000), m = Math.floor(d%3600000/60000), s = Math.floor(d%60000/1000);
-      tEl.textContent = [h,m,s].map(function(v){ return String(v).padStart(2,'0'); }).join(':');
-      setTimeout(tick, 1000);
-    })();
-    if(card.dataset.id !== 'p21'){
-      var n = parseInt(rEl.textContent.replace(/\D/g,''),10);
-      (function cair(){
-        setTimeout(function(){
-          if(n > 1){ n--; rEl.textContent = 'Restam ' + n; }
-          cair();
-        }, 45000 + Math.random()*50000);
-      })();
-    }
+    if(!vEl || vEl.dataset.oscilacaoAtiva === '1') return;
+    vEl.dataset.oscilacaoAtiva = '1';
     var v = parseInt(vEl.textContent,10) || 12;
     (function osc(){
       setTimeout(function(){
+        if(!vEl.isConnected) return;
         v += Math.floor(Math.random()*7) - 3;
         if(v < 5) v = 5; if(v > 48) v = 48;
         vEl.textContent = v + ' pessoas vendo agora';
@@ -1400,7 +1421,11 @@ function renderProduto(id){
   + '<div class="preco-l">'+p.preco+' <span class="desc">'+p.off+'</span></div>'
   + '<div class="pix-l">'+p.pix+' no Pix</div>'
   + '<div class="parc-l">'+p.parc+' sem juros <a href="#/pagamento">Ver os meios de pagamento</a></div>'
-  + '<div class="frete-box"><b>Frete grátis</b>Chega amanhã se comprar agora</div>'
+  + '<div class="frete-box"><b>Frete grátis</b>Consulte os prazos</div>'
+  + '<div class="calculadora-cep"><label for="cep-produto">Calcule o prazo de entrega</label>'
+  + '<div class="cep-campo-linha"><input id="cep-produto" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Digite seu CEP" aria-label="Digite seu CEP">'
+  + '<button type="button" id="calcular-cep-produto">Calcular</button></div>'
+  + '<div class="cep-prazo" id="resultado-cep-produto" aria-live="polite">Informe seu CEP para consultar o prazo.</div></div>'
   + '<div class="estoque" id="estoque" data-n="'+p.restam+'">Restam apenas '+p.restam+' unidades!</div>'
   + '<div class="cron" id="cron">Oferta termina em 00:00:00</div>'
   + cores + tamanhosHTML
@@ -1438,6 +1463,47 @@ function renderProduto(id){
   + '<div class="relacionados">'+rel+'</div></section>'
 
   + '</div></div></div>';
+
+  // Calculadora de CEP da página do produto: valida o CEP no ViaCEP e só então exibe o prazo.
+  var campoCepProduto = document.getElementById('cep-produto');
+  var botaoCepProduto = document.getElementById('calcular-cep-produto');
+  var resultadoCepProduto = document.getElementById('resultado-cep-produto');
+  if(campoCepProduto && botaoCepProduto && resultadoCepProduto){
+    campoCepProduto.addEventListener('input', function(){
+      var numeros = this.value.replace(/\D/g, '').slice(0, 8);
+      this.value = numeros.length > 5 ? numeros.slice(0,5) + '-' + numeros.slice(5) : numeros;
+      resultadoCepProduto.textContent = 'Clique em Calcular para consultar o prazo.';
+      resultadoCepProduto.style.color = '#63334a';
+    });
+    function consultarPrazoProduto(){
+      var cep = campoCepProduto.value.replace(/\D/g, '');
+      if(!/^\d{8}$/.test(cep) || /^0+$/.test(cep)){
+        resultadoCepProduto.textContent = 'CEP inválido. Digite um CEP com 8 números.';
+        resultadoCepProduto.style.color = '#c0392b';
+        campoCepProduto.focus();
+        return;
+      }
+      botaoCepProduto.disabled = true;
+      botaoCepProduto.textContent = 'Consultando...';
+      resultadoCepProduto.textContent = 'Validando CEP...';
+      resultadoCepProduto.style.color = '#63334a';
+      fetch('https://viacep.com.br/ws/' + cep + '/json/', {cache:'no-store'})
+        .then(function(resposta){ if(!resposta.ok) throw new Error('Falha na consulta'); return resposta.json(); })
+        .then(function(dados){
+          if(dados.erro) throw new Error('CEP não encontrado');
+          var enderecoCep = [dados.logradouro, dados.bairro, [dados.localidade, dados.uf].filter(Boolean).join(' - ')].filter(function(item){ return item && item.trim(); });
+          resultadoCepProduto.textContent = '2 dias úteis' + (enderecoCep.length ? '\n' + enderecoCep.join('\n') : '\nEndereço não disponível para este CEP.');
+          resultadoCepProduto.style.color = '#a62d60';
+        })
+        .catch(function(erro){
+          resultadoCepProduto.textContent = erro.message === 'CEP não encontrado' ? 'CEP não encontrado. Confira os números.' : 'Não foi possível validar agora. Tente novamente.';
+          resultadoCepProduto.style.color = '#c0392b';
+        })
+        .finally(function(){ botaoCepProduto.disabled = false; botaoCepProduto.textContent = 'Calcular'; });
+    }
+    botaoCepProduto.addEventListener('click', consultarPrazoProduto);
+    campoCepProduto.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); consultarPrazoProduto(); } });
+  }
 
   var galeriaMinis = document.querySelector('.minis');
   var fotoPrincipal = document.getElementById('foto');
@@ -1480,13 +1546,7 @@ function renderProduto(id){
   });
 
   var cron = document.getElementById('cron');
-  var fim = Date.now() + (2 + Math.random()*5) * 3600000;
-  (function t(){
-    var d = fim - Date.now(); if(d < 0) d = 0;
-    var h = Math.floor(d/3600000), m = Math.floor(d%3600000/60000), s = Math.floor(d%60000/1000);
-    cron.textContent = 'Oferta termina em ' + [h,m,s].map(function(v){ return String(v).padStart(2,'0'); }).join(':');
-    setTimeout(t, 1000);
-  })();
+  atualizarContagemOferta(cron, p.id, 'Oferta termina em ');
   if(p.id !== 'p21'){
     var est = document.getElementById('estoque'), n = parseInt(est.dataset.n,10);
     (function c(){
@@ -1873,16 +1933,28 @@ function renderRastreio(pedido){
     });
 }
 
+function iniciarContadoresSmartwatches(){ iniciarContadoresCards(document.getElementById('view-categoria')); }
+
 function renderCategoria(slugCat, busca){
   var termo = (busca || slugCat || '').replace(/-/g,' ').toLowerCase();
-  var itens = P.filter(function(p){
-    var cat = (p.cat || []).join(' ').toLowerCase();
-    return !termo || p.titulo.toLowerCase().indexOf(termo) >= 0 || cat.indexOf(termo) >= 0 || (termo.indexOf('mais vendidos') >= 0);
-  });
+  var itens;
+  if(slugCat === 'menos-de-100'){
+    itens = P.filter(function(p){ var n = Number(String(p.preco).replace(/[^0-9,]/g,'').replace(',','.')); return n > 0 && n < 100; });
+  } else if(slugCat === 'ofertas'){
+    itens = P.filter(function(p){ return /\d+%\s*OFF/i.test(p.off || ''); });
+  } else if(['celulares','informatica','eletronicos-e-audio','games-e-consoles','casa-e-decoracao','beleza-e-cuidados-pessoais','acessorios-e-relogios','tecnologia','esportes-e-fitness','viagem-e-organizacao','outros-produtos'].indexOf(slugCat) >= 0){
+    itens = P.filter(function(p){ return slug(categoriaPrincipal(p)) === slugCat; });
+  } else {
+    itens = P.filter(function(p){
+      var cat = (p.cat || []).join(' ').toLowerCase();
+      return !termo || p.titulo.toLowerCase().indexOf(termo) >= 0 || cat.indexOf(termo) >= 0 || (termo.indexOf('mais vendidos') >= 0);
+    });
+  }
   if(!itens.length && slugCat === 'mais-vendidos') itens = P.slice(0,12);
   if(!itens.length && slugCat && !busca) itens = P.slice();
-  var titulo = busca ? 'Resultados da busca: ' + busca : (slugCat || 'Produtos').replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+  var titulo = busca ? 'Resultados da busca: ' + busca : (slugCat === 'menos-de-100' ? 'Produtos por menos de R$ 100' : slugCat === 'ofertas' ? 'Ofertas e promoções' : (slugCat || 'Produtos').replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));
   $('#view-categoria').innerHTML = '<div class="wrap" style="padding:22px 0"><h1 style="font-size:22px;margin:0 0 18px">'+titulo+'</h1><div class="grid">'+itens.map(cardHTML).join('')+'</div>'+(itens.length?'':'<p>Nenhum produto encontrado. Tente outra busca.</p>')+'</div>';
+  iniciarContadoresCards(document.getElementById('view-categoria'));
   window.scrollTo(0,0);
 }
 function renderConta(){
@@ -1919,6 +1991,26 @@ function renderPagina(tipo){
   window.scrollTo(0,0);
 }
 
+function abrirConsultaCep(){
+  var antigo=document.getElementById('modal-cep-home'); if(antigo) antigo.remove();
+  var box=document.createElement('div'); box.id='modal-cep-home';
+  box.innerHTML='<div class="cep-home-fundo"><div class="cep-home-card" role="dialog" aria-modal="true" aria-labelledby="cep-home-titulo"><button type="button" class="cep-home-fechar" aria-label="Fechar">×</button><h2 id="cep-home-titulo">Consulte sua entrega</h2><p>Informe seu CEP para consultar o endereço.</p><form id="cep-home-form"><input id="cep-home-input" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-label="CEP" required><button type="submit">Consultar CEP</button></form><div id="cep-home-resultado" aria-live="polite"></div></div></div>';
+  document.body.appendChild(box);
+  box.querySelector('.cep-home-fechar').onclick=function(){box.remove();};
+  box.querySelector('.cep-home-fundo').addEventListener('click',function(e){if(e.target===this)box.remove();});
+  var input=document.getElementById('cep-home-input'); input.focus();
+  input.addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,8);this.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;});
+  document.getElementById('cep-home-form').onsubmit=async function(e){
+    e.preventDefault(); var cep=input.value.replace(/\D/g,''); var out=document.getElementById('cep-home-resultado');
+    if(cep.length!==8){out.textContent='Digite um CEP válido com 8 números.';return;}
+    out.textContent='Consultando CEP...';
+    try{var resp=await fetch('https://viacep.com.br/ws/'+cep+'/json/');var d=await resp.json();if(d.erro){out.textContent='CEP não encontrado. Confira os números.';return;}
+      var endereco=[d.logradouro,d.bairro,[d.localidade,d.uf].filter(Boolean).join(' - ')].filter(Boolean).join(', ');
+      out.textContent=(endereco||'Endereço não disponível para este CEP.')+'\\nConsulte as opções e o prazo de entrega na página do produto e no checkout.';
+    }catch(err){out.textContent='Não foi possível consultar agora. Tente novamente.';}
+  };
+}
+
 function router(){
   var h = location.hash || '#/';
   var partes = h.split('?');
@@ -1927,7 +2019,7 @@ function router(){
 
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
 
-  if(rota.indexOf('#/p/') === 0){
+  if(rota === '#/cep'){ abrirConsultaCep(); history.replaceState(null,'',location.pathname+'#/'); $('#view-home').classList.add('on'); } else if(rota === '#/menos-de-100' || rota === '#/ofertas'){ $('#view-categoria').classList.add('on'); renderCategoria(rota.replace('#/','')); } else if(rota.indexOf('#/p/') === 0){
     $("#view-produto").classList.add('on');
     renderProduto(rota.replace('#/p/',''));
   } else if(rota === '#/carrinho'){
