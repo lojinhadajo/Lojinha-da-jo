@@ -1478,12 +1478,19 @@ function iniciarContadoresCards(raiz){
   });
 }
 
+function slugProduto(titulo){
+  return String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function urlProduto(p){
+  return '#/p/' + encodeURIComponent(slugProduto(p.titulo));
+}
+
 function cardHTML(p){
   return '<div class="card" data-id="'+p.id+'">'
   + '<span class="tag">'+p.off+'</span><span class="restam">Restam '+p.restam+'</span>'
-  + '<a href="#/p/'+p.id+'"><img src="'+p.imgs[0]+'" alt=""></a>'
+  + '<a href="'+urlProduto(p)+'"><img src="'+p.imgs[0]+'" alt=""></a>'
   + '<div class="corpo">'
-  + '<a class="nome" href="#/p/'+p.id+'">'+p.titulo+'</a>'
+  + '<a class="nome" href="'+urlProduto(p)+'">'+p.titulo+'</a>'
   + '<div class="velho">'+p.velho+'</div>'
   + '<div class="preco">'+p.preco+'</div>'
   + '<div class="pix">'+p.pix+' no Pix</div>'
@@ -1491,7 +1498,7 @@ function cardHTML(p){
   + '<div class="frete">Frete grátis</div>'
   + '<div class="timer">&#9201; Termina em <b>00:00:00</b></div>'
   + '<div class="vendo">'+p.vendo+' pessoas vendo agora</div>'
-  + '<a class="bt" href="#/p/'+p.id+'">Comprar</a>'
+  + '<a class="bt" href="'+urlProduto(p)+'">Comprar</a>'
   + '</div></div>';
 }
 
@@ -1551,7 +1558,7 @@ function renderProduto(id){
     return '<img data-full="'+u+'" src="'+u+'" class="'+(i===0?'on':'')+'" alt="">';
   }).join('');
   var rel = P.filter(function(x){ return x.id !== p.id; }).slice(0,4).map(function(x){
-    return '<a class="rel" href="#/p/'+x.id+'"><img src="'+x.imgs[0]+'" alt=""><div class="r-nome">'+x.titulo+'</div><div class="r-preco">'+x.preco+'</div></a>';
+    return '<a class="rel" href="'+urlProduto(x)+'"><img src="'+x.imgs[0]+'" alt=""><div class="r-nome">'+x.titulo+'</div><div class="r-preco">'+x.preco+'</div></a>';
   }).join('');
   var revs = p.revs.map(function(r){
     var votosUteis = Math.floor(Math.random()*41)+2;
@@ -2191,7 +2198,9 @@ function router(){
 
   if(rota === '#/cep'){ abrirConsultaCep(); history.replaceState(null,'',location.pathname+'#/'); $('#view-home').classList.add('on'); } else if(rota === '#/menos-de-100' || rota === '#/ofertas'){ $('#view-categoria').classList.add('on'); renderCategoria(rota.replace('#/','')); } else if(rota.indexOf('#/p/') === 0){
     $("#view-produto").classList.add('on');
-    renderProduto(rota.replace('#/p/',''));
+    var chaveProduto = decodeURIComponent(rota.replace('#/p/',''));
+    var produtoRota = P.find(function(x){ return x.id === chaveProduto; }) || P.find(function(x){ return slugProduto(x.titulo) === chaveProduto; });
+    renderProduto(produtoRota ? produtoRota.id : chaveProduto);
   } else if(rota === '#/carrinho'){
     $("#view-carrinho").classList.add('on');
     renderCarrinho();
