@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rastreamento de Objeto</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#eef1f6;color:#1a1f2b;padding-bottom:40px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .top{background:#0d2a5c;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;font-size:15px}
+  .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2f7cf6,#0d2a5c);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .mark svg{width:20px;height:20px;fill:#fff}
+  .top nav{display:flex;gap:18px;font-size:13px;opacity:.85}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  .hero{background:#fff;border-radius:0 0 16px 16px;padding:22px 20px 26px;box-shadow:0 6px 18px rgba(15,35,80,.07);margin-bottom:16px}
+  .hero h1{font-size:19px;font-weight:800;color:#0d2a5c;margin-bottom:4px}
+  .hero p{font-size:13px;color:#66708a;margin-bottom:16px}
+  form{display:flex;gap:8px}
+  input{flex:1;border:1.5px solid #d3d9e6;border-radius:10px;padding:12px 14px;font-size:14px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:#0d2a5c;outline:none;background:#f8fafd;min-width:0}
+  input:focus{border-color:#2f7cf6;background:#fff}
+  button{border:0;background:#2f7cf6;color:#fff;font-weight:700;font-size:14px;padding:12px 20px;border-radius:10px;cursor:pointer;white-space:nowrap}
+  button:active{transform:translateY(1px)}
+  .card{background:#fff;border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,35,80,.07)}
+  .codline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .codbox{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:700;color:#0d2a5c;letter-spacing:1.5px}
+  .codbox small{display:block;font-family:inherit;font-size:10px;letter-spacing:1px;color:#8b95ab;font-weight:600;text-transform:uppercase;margin-bottom:3px}
+  .copy{border:1.5px solid #d3d9e6;background:#fff;color:#0d2a5c;font-size:12px;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+  .status{font-size:22px;font-weight:800;line-height:1.2;color:#0d2a5c;margin-bottom:6px}
+  .sub{font-size:13px;color:#66708a;margin-bottom:16px}
+  .eta{display:flex;gap:12px;align-items:center;background:#f0f6ff;border:1px solid #d7e6ff;border-radius:11px;padding:12px 14px;margin-bottom:20px}
+  .eta svg{width:26px;height:26px;fill:#2f7cf6;flex:0 0 auto}
+  .eta b{display:block;font-size:15px;color:#0d2a5c}
+  .eta span{font-size:11.5px;color:#6a7c99}
+  .bar{height:6px;background:#e3e8f2;border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cf6,#0d2a5c);border-radius:99px;transition:width .6s ease}
+  .stages{display:flex;justify-content:space-between;font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:#9aa3b8;font-weight:700;text-align:center;gap:4px}
+  .stages div{flex:1}
+  .stages div.on{color:#2f7cf6}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid div span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#8b95ab;font-weight:700;margin-bottom:3px}
+  .grid div b{font-size:13px;font-weight:600;color:#1a1f2b;line-height:1.35;display:block}
+  .grid div.full{grid-column:1/-1}
+  .tl{list-style:none;position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#e3e8f2}
+  .tl li{position:relative;padding-bottom:22px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li:before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #b9c4d8}
+  .tl li.warn:before{border-color:#e8a33d}
+  .tl li.adu:before{border-color:#e08a1e;background:#fff7ea}
+  .tl li.ok:before{border-color:#2f7cf6}
+  .tl li:first-child:before{border-color:#2f7cf6;animation:p 1.8s infinite}
+  @keyframes p{0%,100%{box-shadow:0 0 0 4px rgba(47,124,246,.18)}50%{box-shadow:0 0 0 9px rgba(47,124,246,.04)}}
+  .tl time{display:block;font-size:11px;font-weight:700;color:#8b95ab;letter-spacing:.5px;margin-bottom:3px}
+  .tl h3{font-size:14px;font-weight:800;color:#1a1f2b;margin-bottom:3px}
+  .tl p{font-size:12.5px;color:#5c667e;line-height:1.5}
+  .tl em{display:block;font-size:11px;color:#9aa3b8;font-style:normal;margin-top:4px}
+  .note{font-size:11.5px;color:#7b859b;line-height:1.6}
+  footer{text-align:center;font-size:11px;color:#8b95ab;line-height:1.8;padding:8px 16px 0;max-width:720px;margin:0 auto}
+  .sac{display:flex;gap:8px;margin-top:14px}
+  .sac button{flex:1;background:#fff;border:1.5px solid #d3d9e6;color:#0d2a5c;font-size:12.5px;padding:11px}
+  .alert{background:#fff8ec;border:1.5px solid #f0b95e;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(200,130,20,.12)}
+  .alhead{display:flex;gap:11px;margin-bottom:12px}
+  .alhead svg{width:26px;height:26px;fill:#d1801a;flex:0 0 auto;margin-top:2px}
+  .alhead b{display:block;font-size:14.5px;color:#8a4d00;line-height:1.35;margin-bottom:3px}
+  .alhead span{font-size:12.5px;color:#96682c;line-height:1.45;display:block}
+  .alval{display:flex;align-items:baseline;justify-content:space-between;background:#fff;border:1px dashed #e8b978;border-radius:9px;padding:10px 13px;margin-bottom:11px}
+  .alval small{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:#a2814f;font-weight:700}
+  .alval strong{font-size:19px;color:#8a4d00}
+  .albtn{display:block;text-align:center;background:#e08a1e;color:#fff;font-weight:800;font-size:14px;padding:13px;border-radius:10px}
+  .alnote{font-size:11px;color:#a2814f;margin-top:10px;line-height:1.5}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}.top nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">
+    <div class="mark"><svg viewBox="0 0 24 24"><path d="M3 6h10v9H3zM13 9h4l3 3v3h-7zM6.5 19a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6m11 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6"/></svg></div>
+    BRAX LOGÍSTICA
+  </div>
+  <nav><span>Central do cliente</span><span>Ajuda</span><span>Fale conosco</span></nav>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Rastrear objeto</h1>
+    <p>Informe o código de rastreamento recebido por e-mail.</p>
+    <form id="f">
+      <input id="q" maxlength="15" autocomplete="off" placeholder="Ex.: QB482913675BR">
+      <button type="submit">Rastrear</button>
+    </form>
+  </div>
+
+  <div class="alert" id="alerta" style="display:none">
+    <div class="alhead">
+      <svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V8h2v5z"/></svg>
+      <div><b id="alhead">—</b><span id="altxt">—</span></div>
+    </div>
+    <div class="alval"><small>Taxa de liberação</small><strong id="alval">—</strong></div>
+    <a class="albtn" id="allink" href="#">Pagar taxa de liberação</a>
+    <p class="alnote" id="alnote">—</p>
+  </div>
+
+  <div class="card">
+    <div class="codline">
+      <div class="codbox"><small>Código do objeto</small><span id="code"></span></div>
+      <button class="copy" id="cp">Copiar</button>
+    </div>
+    <div class="status" id="st">—</div>
+    <div class="sub" id="sb"></div>
+    <div class="eta">
+      <svg viewBox="0 0 24 24"><path d="M3 6h10v9H3zM13 9h4l3 3v3h-7zM6.5 19a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6m11 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6"/></svg>
+      <div><b id="eta">—</b><span id="etal">Previsão de entrega</span></div>
+    </div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="stages" id="sg">
+      <div>Postado</div><div>Em trânsito</div><div>Alfândega</div><div>Rota de entrega</div><div>Entregue</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div><span>Remetente</span><b>CENTRAL DE IMPORTAÇÃO E DISTRIBUIÇÃO</b></div>
+      <div><span>Origem</span><b>Centro de Distribuição — SP</b></div>
+      <div><span>Destino</span><b>Nacional</b></div>
+      <div><span>Modalidade</span><b>Econômica</b></div>
+      <div><span>Tipo</span><b>Encomenda</b></div>
+      <div><span>Volumes / Peso</span><b id="peso">—</b></div>
+      <div class="full" id="fiscalRow" style="display:none"><span>Situação fiscal</span><b id="fiscal">—</b></div>
+    </div>
+  </div>
+
+  <div class="card"><ul class="tl" id="tl"></ul></div>
+
+  <div class="card">
+    <p class="note">O histórico é atualizado automaticamente a cada movimentação registrada na rede. Prazos podem variar conforme a região de destino, condições climáticas, volume operacional e análise fiscal. O acompanhamento permanece disponível por 90 dias.</p>
+    <div class="sac">
+      <button>Abrir reclamação</button>
+      <button>Segunda via</button>
+    </div>
+  </div>
+
+  <footer>
+    BRAX Logística e Transportes Ltda · CNPJ 41.882.015/0001-64<br>
+    Av. das Nações Unidas, 1420 — São Paulo/SP · Atendimento seg a sex, 8h às 18h
+  </footer>
+</div>
+
+<script>
+var DAY = 86400000;
+var qs = new URLSearchParams(location.search);
+var store = {
+  get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+var AGORA = new Date();
+var HOJE = new Date(AGORA.getFullYear(), AGORA.getMonth(), AGORA.getDate());
+
+function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function pick(arr,seed){ return arr[hash(seed) % arr.length]; }
+function mid(d){ var x=new Date(d); x.setHours(0,0,0,0); return x; }
+function addDays(b,n){ return new Date(b.getTime()+n*DAY); }
+function fmt(d){ return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}); }
+function m2s(m){ m=Math.max(0,Math.min(1439,m)); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); }
+function baseMin(seed){ return 480 + (hash(seed) % 600); }
+function genCode(){
+  var L="ABCDEFGHJKLMNPQRSTUVWXYZ";
+  var c=L[Math.floor(Math.random()*24)]+L[Math.floor(Math.random()*24)];
+  for(var i=0;i<9;i++) c+=Math.floor(Math.random()*10);
+  return c+"BR";
+}
+
+var HOME = location.pathname.replace(/[^\/]*$/, "") || "/";
+
+var code = (qs.get("codigo") || store.get("bx_code") || genCode()).toUpperCase();
+store.set("bx_code", code);
+var startISO = qs.get("inicio") || store.get("bx_start") || new Date().toISOString().slice(0,10);
+store.set("bx_start", startISO);
+var start = mid(startISO + "T00:00:00");
+var day = Math.floor((HOJE - start) / DAY);
+if(isNaN(day) || day < 0) day = 0;
+
+var PESOS = ["0,280 kg","0,450 kg","0,620 kg","0,310 kg","0,510 kg"];
+var TAXAS = ["R$ 24,90","R$ 31,50","R$ 38,90","R$ 42,00","R$ 47,50"];
+
+/* locais genéricos — nenhum depende da cidade da vítima */
+var CD   = "Centro de Distribuição Regional";
+var DIST = "Unidade de Distribuição";
+var TRANSB = "Unidade de Transbordo";
+var TRAT = "Unidade de Tratamento";
+var ROTA = "Em rota";
+var ALF  = "Unidade de Tratamento Internacional";
+
+var PESO = pick(PESOS, code+"w");
+var TAXA = pick(TAXAS, code+"x");
+var VOL = 1;
+
+var ADU = 5 + (hash(code+"a") % 4);
+var ADULEN = 10 + (hash(code+"c") % 7);
+var LIB = ADU + ADULEN;
+
+var EV_A = [
+ {d:0,  tag:"ok",   st:0, h:"Pedido registrado", t:"Pedido recebido pelo sistema e aguardando emissão da etiqueta de envio.", c:"Centro de Distribuição — SP"},
+ {d:0,  tag:"ok",   st:0, h:"Etiqueta de envio emitida", t:"Objeto aguardando coleta pelo transportador responsável.", c:"Centro de Distribuição — SP"},
+ {d:1,  tag:"ok",   st:0, h:"Objeto em separação", t:"Volume em separação no centro de distribuição do remetente.", c:"Centro de Distribuição — SP"},
+ {d:1,  tag:"ok",   st:0, h:"Objeto aguardando coleta", t:"Volume disponível para coleta na unidade de origem.", c:"Centro de Distribuição — SP"},
+ {d:2,  tag:"ok",   st:1, h:"Coleta realizada", t:"Objeto coletado e encaminhado à unidade de tratamento.", c:TRAT},
+ {d:3,  tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado ao centro de distribuição regional.", c:CD},
+ {d:4,  tag:"info", st:1, h:"Objeto recebido no centro de distribuição", t:"Volume recebido e posicionado para embarque.", c:CD}
+];
+
+var CUS = [
+ {o:0, tag:"adu", h:"Objeto recebido na unidade de tratamento internacional", t:"Volume encaminhado ao setor de fiscalização.", c:ALF},
+ {o:0, tag:"adu", h:"Objeto em processo de liberação alfandegária", t:"Volume submetido à conferência documental.", c:ALF},
+ {o:1, tag:"adu", h:"Objeto aguardando liberação da alfândega", t:"Aguardando análise da documentação de importação.", c:ALF},
+ {o:2, tag:"adu", h:"Objeto em conferência pela fiscalização", t:"Volume em verificação de conteúdo e valor declarado.", c:ALF},
+ {o:3, tag:"adu", h:"Objeto aguardando liberação da alfândega", t:"Pendência de recolhimento de taxa de liberação.", c:ALF},
+ {o:4, tag:"adu", h:"Objeto em análise pela fiscalização", t:"Volume em análise na unidade fiscalizadora.", c:ALF},
+ {o:5, tag:"adu", h:"Objeto aguardando liberação da alfândega", t:"Objeto permanece retido até a regularização da taxa.", c:ALF},
+ {o:6, tag:"adu", h:"Objeto em conferência documental", t:"Documentação em conferência pelo setor responsável.", c:ALF},
+ {o:7, tag:"adu", h:"Objeto aguardando liberação da alfândega", t:"Prazo de análise prorrogado pela unidade fiscalizadora.", c:ALF},
+ {o:8, tag:"adu", h:"Objeto em análise pela fiscalização", t:"Volume em nova verificação.", c:ALF},
+ {o:9, tag:"adu", h:"Objeto aguardando liberação da alfândega", t:"Aguardando confirmação do pagamento da taxa de liberação.", c:ALF}
+];
+
+var EV_B = [
+ {d:5,  tag:"info", st:1, h:"Objeto em trânsito para unidade de transbordo", t:"Encaminhado à unidade de transbordo para conexão de rota.", c:TRANSB},
+ {d:6,  tag:"info", st:1, h:"Objeto recebido na unidade de transbordo", t:"Volume em conferência de rota.", c:TRANSB},
+ {d:7,  tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado à unidade de distribuição do destino.", c:ROTA},
+ {d:8,  tag:"info", st:1, h:"Objeto em trânsito", t:"Volume em rota de longa distância.", c:ROTA},
+ {d:9,  tag:"ok",   st:3, h:"Objeto recebido na unidade de distribuição", t:"Volume recebido na unidade responsável pela entrega.", c:DIST},
+ {d:10, tag:"ok",   st:3, h:"Objeto saiu para entrega ao destinatário", t:"Volume em rota de entrega.", c:DIST},
+ {d:10, tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Destinatário ausente no momento da entrega. Nova tentativa será programada.", c:DIST},
+ {d:11, tag:"ok",   st:3, h:"Objeto em rota de entrega", t:"Volume novamente em rota de entrega.", c:DIST},
+ {d:11, tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Endereço não localizado pelo entregador. Confirmar dados cadastrais.", c:DIST},
+ {d:12, tag:"warn", st:3, h:"Objeto em análise", t:"Volume em conferência cadastral na unidade de distribuição.", c:DIST},
+ {d:13, tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado à unidade de tratamento regional.", c:TRAT},
+ {d:14, tag:"info", st:1, h:"Objeto recebido em unidade de tratamento", t:"Volume em processamento.", c:TRAT},
+ {d:15, tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado ao centro de distribuição.", c:CD},
+ {d:16, tag:"info", st:2, h:"Objeto recebido no centro de distribuição", t:"Volume posicionado em área de triagem.", c:CD},
+ {d:17, tag:"info", st:1, h:"Objeto em rota de redistribuição", t:"Encaminhado à unidade de distribuição do setor do destinatário.", c:DIST},
+ {d:18, tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Ausência de acesso ao local. Nova tentativa agendada.", c:DIST},
+ {d:19, tag:"ok",   st:3, h:"Objeto em rota de entrega", t:"Volume em rota de entrega.", c:DIST},
+ {d:20, tag:"warn", st:2, h:"Objeto retido em unidade", t:"Alta demanda na região de destino. Entrega reprogramada.", c:DIST},
+ {d:21, tag:"info", st:1, h:"Objeto em trânsito", t:"Volume redistribuído para outra unidade.", c:CD},
+ {d:22, tag:"info", st:2, h:"Objeto recebido na unidade de distribuição", t:"Volume recebido para nova programação.", c:DIST},
+ {d:23, tag:"ok",   st:3, h:"Objeto saiu para entrega", t:"Volume em rota de entrega.", c:DIST},
+ {d:24, tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Destinatário ausente. Retorno do volume à unidade.", c:DIST},
+ {d:25, tag:"warn", st:2, h:"Objeto aguardando nova programação de entrega", t:"Volume em área de espera na unidade responsável.", c:DIST},
+ {d:26, tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado ao centro de distribuição regional.", c:CD},
+ {d:28, tag:"warn", st:2, h:"Objeto em análise operacional", t:"Volume em conferência de rota na unidade.", c:CD},
+ {d:30, tag:"warn", st:2, h:"Objeto não entregue", t:"Prazo operacional excedido. Volume em tratamento para reentrega.", c:DIST},
+ {d:32, tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado a novo centro de distribuição.", c:TRANSB},
+ {d:34, tag:"info", st:2, h:"Objeto recebido no centro de distribuição", t:"Volume em triagem prioritária.", c:CD},
+ {d:36, tag:"ok",   st:3, h:"Objeto em rota de entrega", t:"Volume em rota de entrega.", c:DIST},
+ {d:38, tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Local fechado no momento da entrega.", c:DIST},
+ {d:40, tag:"warn", st:2, h:"Objeto em processo de reentrega", t:"Volume mantido em tratamento. Prazo estendido.", c:DIST}
+];
+
+var TAIL = [
+ {tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado à unidade de distribuição regional.", c:CD},
+ {tag:"info", st:2, h:"Objeto recebido na unidade de distribuição", t:"Volume recebido para nova programação de entrega.", c:DIST},
+ {tag:"info", st:1, h:"Objeto em rota de redistribuição", t:"Redistribuído à unidade do setor do destinatário.", c:DIST},
+ {tag:"info", st:1, h:"Objeto em trânsito", t:"Encaminhado à unidade de transbordo para nova rota.", c:TRANSB},
+ {tag:"info", st:2, h:"Objeto recebido na unidade de transbordo", t:"Volume em triagem para redefinição de rota.", c:TRANSB},
+ {tag:"info", st:2, h:"Objeto aguardando nova tentativa", t:"Entrega reprogramada para o próximo ciclo operacional.", c:DIST},
+ {tag:"info", st:3, h:"Objeto em rota de reentrega", t:"Volume reprogramado para nova tentativa de entrega.", c:DIST},
+ {tag:"ok",   st:3, h:"Objeto em rota de entrega", t:"Volume em rota de entrega.", c:DIST},
+ {tag:"ok",   st:3, h:"Objeto saiu para entrega ao destinatário", t:"Volume em rota de entrega.", c:DIST},
+ {tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Destinatário ausente no momento da entrega.", c:DIST},
+ {tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Endereço não localizado pelo entregador.", c:DIST},
+ {tag:"warn", st:3, h:"Tentativa de entrega não realizada", t:"Local fechado no momento da entrega.", c:DIST},
+ {tag:"warn", st:2, h:"Objeto em área de espera", t:"Volume aguardando programação na unidade responsável.", c:DIST},
+ {tag:"warn", st:2, h:"Objeto em conferência", t:"Volume em conferência operacional na unidade.", c:DIST},
+ {tag:"warn", st:2, h:"Objeto aguardando confirmação do destinatário", t:"Aguardando confirmação de dados para prosseguir com a entrega.", c:DIST},
+ {tag:"warn", st:2, h:"Objeto em análise", t:"Volume em verificação cadastral na unidade.", c:DIST},
+ {tag:"warn", st:2, h:"Objeto retido temporariamente", t:"Alta demanda na região de destino. Entrega reprogramada.", c:DIST}
+];
+
+function step(n){ if(n % 9 === 8) return 5; return 3 + (hash(code + "s" + n) % 2); }
+function pickTail(n, prevTag){
+  var pool = prevTag === "ok" ? TAIL.filter(function(x){ return x.tag === "warn"; }) : TAIL;
+  return pool[hash(code + "p" + n) % pool.length];
+}
+
+function montar(){
+  var out = [];
+  function push
