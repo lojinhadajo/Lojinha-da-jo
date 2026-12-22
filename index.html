@@ -684,6 +684,11 @@ form.busca button{color:var(--jo-pink-dark);background:#fff0f6;border-left:1px s
 </div>
 
 <main>
+<div id="initial-store-info" aria-label="Informações da loja" style="padding:14px 16px;margin:12px;background:#fff;border:1px solid #f2d3e0;border-radius:8px;color:#542044;font-size:13px;line-height:1.5">
+  <strong>Lojinha da Jô</strong>
+  <p>Pagamento antecipado via Pix ou cartão pelo Mercado Pago.</p>
+  <p>Envio em até 2 dias úteis, com código de rastreio.</p>
+</div>
 <section id="view-home" class="view on">
 
   <div class="carrossel">
@@ -733,14 +738,16 @@ form.busca button{color:var(--jo-pink-dark);background:#fff0f6;border-left:1px s
 
 <footer class="rodape">
   <div class="rodape-in">
-    <div><strong>Como comprar</strong><a href="#/ajuda">Como comprar</a><a href="#/entrega">Envios e entregas</a><a href="#/pagamento">Métodos de pagamento</a><a href="#/trocas">Trocas e devoluções</a></div>
-    <div><strong>Segurança</strong><a href="#/ajuda">Compra e segurança</a><a href="#/ajuda">Central de ajuda</a><a href="#/privacidade">Privacidade</a><a href="#/termos">Termos e condições</a></div>
+    <div><strong>Como comprar</strong><a href="#/ajuda">Como comprar</a><a href="#/entrega">Envio em até 2 dias úteis com rastreio</a><a href="#/pagamento">Pagamento antecipado via Pix ou cartão</a><a href="#/trocas">Trocas e devoluções (7 dias)</a></div>
+    <div><strong>Segurança</strong><a href="#/ajuda">Contato e suporte ao cliente</a><a href="#/ajuda">Central de ajuda</a><a href="#/privacidade">Privacidade</a><a href="#/termos">Termos e condições</a></div>
     <div><strong>Lojinha da Jô</strong><a href="#/sobre">Sobre nós</a><a href="#/conta">Minha conta e pedidos</a><a href="#/mais-vendidos">Mais vendidos</a><a href="#/" data-own>Ofertas do dia</a></div>
   </div>
   <div class="selo">Lojinha da Jô · Achadinhos e novidades para você</div>
 </footer>
 
 <script>
+var initialStoreInfo = document.getElementById('initial-store-info');
+if(initialStoreInfo) initialStoreInfo.remove();
 /* ============ CONFIGURAÇÃO ============ */
 const CFG = {
   token: "APP_USR-4778348943408490-120718-9867070581201429870c23204738bc6a-168194176",
@@ -2063,7 +2070,7 @@ function renderPagina(tipo){
     cupons:['Ofertas e descontos','Confira os preços e condições apresentados nas páginas dos produtos.','<p>Os descontos válidos são os exibidos no momento da compra. Confira o valor final no carrinho e no checkout.</p>'],
     sobre:['Um carinho em forma de loja','Achadinhos, novidades e praticidade para deixar suas compras mais leves.','<section class="sobre-jo-hero"><span class="sobre-jo-kicker">♡ SEJA BEM-VINDA ♡</span><h2>Um cantinho feito para encontrar coisas que você vai amar.</h2><p>A Lojinha da Jô reúne produtos de diferentes categorias em um só lugar. Nossa ideia é tornar sua busca por novidades e bons achadinhos mais simples, agradável e prática.</p><a class="sobre-jo-cta" href="#/">Explorar a lojinha <span>→</span></a><div class="sobre-jo-stamp">com carinho<br><b>Jô ♡</b></div></section><div class="sobre-jo-values"><article><span>✿</span><h3>Variedade</h3><p>Diferentes categorias para você descobrir novidades em um só lugar.</p></article><article><span>♡</span><h3>Praticidade</h3><p>Navegue pelos produtos, compare informações e monte seu carrinho com facilidade.</p></article><article><span>✧</span><h3>Clareza na compra</h3><p>Confira descrição, preço, frete e condições antes de concluir seu pedido.</p></article></div><p class="sobre-jo-signoff">Obrigada por visitar nossa lojinha. Vai ser um prazer ter você por aqui! <b>— Jô</b></p>'],
     entrega:['Envios e entregas','As informações de entrega devem ser confirmadas no checkout e nas atualizações reais do pedido.','<p>O prazo e o custo de envio, quando aplicáveis, devem ser confirmados antes de finalizar a compra. O acompanhamento será exibido quando a loja ou transportadora disponibilizar dados reais de rastreio.</p>'],
-    trocas:['Trocas e devoluções','Consulte as condições de troca e devolução antes de concluir a compra.','<p>Para solicitar suporte sobre uma compra, tenha em mãos o número do pedido e use o canal de atendimento fornecido pela loja. Os prazos e condições legais aplicáveis devem ser observados.</p>'],
+    trocas:['Trocas e devoluções','Você pode solicitar a devolução em até 7 dias, conforme as condições legais aplicáveis.','<p>Para solicitar uma troca ou devolução, entre em contato com o suporte em até 7 dias após o recebimento do produto e tenha em mãos o número do pedido. O atendimento orientará os próximos passos, observadas as condições legais aplicáveis.</p>'],
     privacidade:['Privacidade','Seus dados devem ser utilizados apenas para as finalidades relacionadas ao atendimento e processamento do pedido.','<p>Este arquivo utiliza armazenamento local do navegador para manter o carrinho e uma lista local de pedidos. Os dados não são sincronizados entre dispositivos por este HTML sozinho.</p><p>Os dados enviados ao provedor de pagamento são tratados também conforme a política de privacidade desse provedor.</p>'],
     termos:['Termos e condições','Ao utilizar a loja, confira as informações do produto, preço, frete e condições exibidas antes de finalizar a compra.','<p>As ofertas estão sujeitas à disponibilidade e confirmação no checkout. A conclusão do pagamento depende da confirmação do provedor integrado.</p>']
   };
@@ -2100,9 +2107,10 @@ function router(){
 
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
 
-  if(rota === '#/cep'){ abrirConsultaCep(); history.replaceState(null,'',location.pathname+'#/'); $('#view-home').classList.add('on'); } else if(rota === '#/menos-de-100' || rota === '#/ofertas'){ $('#view-categoria').classList.add('on'); renderCategoria(rota.replace('#/','')); } else if(rota.indexOf('#/p/') === 0){
+  if(rota === '#/cep'){ abrirConsultaCep(); history.replaceState(null,'',location.pathname+'#/'); $('#view-home').classList.add('on'); } else if(rota === '#/menos-de-100' || rota === '#/ofertas'){ $('#view-categoria').classList.add('on'); renderCategoria(rota.replace('#/','')); } else if((rota.indexOf('#/p/') === 0 || rota.indexOf('#/produto/') === 0)){
     $("#view-produto").classList.add('on');
-    renderProduto(rota.replace('#/p/',''));
+    var idProduto = rota.indexOf('#/produto/') === 0 ? rota.replace('#/produto/','') : rota.replace('#/p/','');
+    renderProduto(decodeURIComponent(idProduto));
   } else if(rota === '#/carrinho'){
     $("#view-carrinho").classList.add('on');
     renderCarrinho();
@@ -2187,6 +2195,9 @@ pintarBadge();
   if(ok){
     localStorage.setItem('ml_ultimo_pedido', ok);
     history.replaceState(null, '', location.pathname + '#/sucesso?pedido=' + encodeURIComponent(ok));
+  } else {
+    var produtoDireto = q.get('p');
+    if(produtoDireto) location.hash = '#/produto/' + encodeURIComponent(produtoDireto);
   }
   router();
 })();
