@@ -656,7 +656,24 @@ form.busca button{color:var(--jo-pink-dark);background:#fff0f6;border-left:1px s
 @media(prefers-reduced-motion:reduce){#lj-heart-burst-layer{display:none}}
 </style>
 
-<style id="cep-home-modal-style">#modal-cep-home{position:fixed;inset:0;z-index:99999}.cep-home-fundo{position:absolute;inset:0;background:rgba(30,10,22,.58);display:flex;align-items:center;justify-content:center;padding:20px}.cep-home-card{position:relative;background:#fff;border:1px solid #f0c6d9;border-radius:18px;padding:25px;width:min(100%,390px);box-shadow:0 15px 45px #0003;color:#49313d}.cep-home-card h2{margin:0 30px 8px 0;color:#a51d5a}.cep-home-card p{margin:0 0 16px;color:#76636d}.cep-home-fechar{position:absolute;right:12px;top:8px;border:0;background:none;font-size:30px;color:#a51d5a}.cep-home-card form{display:flex;gap:8px}.cep-home-card input{min-width:0;flex:1;border:1px solid #dfb6c9;border-radius:9px;padding:12px;font-size:16px}.cep-home-card form button{border:0;border-radius:9px;padding:0 14px;background:#d51d79;color:#fff;font-weight:700}.cep-home-card #cep-home-resultado{white-space:pre-line;margin-top:14px;line-height:1.5;font-size:14px}</style></head>
+<style id="cep-home-modal-style">#modal-cep-home{position:fixed;inset:0;z-index:99999}.cep-home-fundo{position:absolute;inset:0;background:rgba(30,10,22,.58);display:flex;align-items:center;justify-content:center;padding:20px}.cep-home-card{position:relative;background:#fff;border:1px solid #f0c6d9;border-radius:18px;padding:25px;width:min(100%,390px);box-shadow:0 15px 45px #0003;color:#49313d}.cep-home-card h2{margin:0 30px 8px 0;color:#a51d5a}.cep-home-card p{margin:0 0 16px;color:#76636d}.cep-home-fechar{position:absolute;right:12px;top:8px;border:0;background:none;font-size:30px;color:#a51d5a}.cep-home-card form{display:flex;gap:8px}.cep-home-card input{min-width:0;flex:1;border:1px solid #dfb6c9;border-radius:9px;padding:12px;font-size:16px}.cep-home-card form button{border:0;border-radius:9px;padding:0 14px;background:#d51d79;color:#fff;font-weight:700}.cep-home-card #cep-home-resultado{white-space:pre-line;margin-top:14px;line-height:1.5;font-size:14px}</style><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1185973297122791');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1185973297122791&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
 <body>
 
 <header class="hdr">
@@ -1462,6 +1479,7 @@ function montarHome(){
 function renderProduto(id){
   var p = P.find(function(x){ return x.id === id; });
   if(!p){ location.hash = '#/'; return; }
+  if (typeof fbq === 'function') fbq('track', 'ViewContent', { content_ids: [String(id)], content_type: 'product' });
   var mini = p.imgs.map(function(u,i){
     return '<img data-full="'+u+'" src="'+u+'" class="'+(i===0?'on':'')+'" alt="">';
   }).join('');
@@ -1900,6 +1918,7 @@ function pagar(){
   .then(function(d){
     if(d.init_point){
       localStorage.removeItem(LSC);
+      if (typeof fbq === 'function') fbq('track', 'InitiateCheckout');
       location.href = d.init_point;
     } else {
       throw new Error(d.message || 'erro');
